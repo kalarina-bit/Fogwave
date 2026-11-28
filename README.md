@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/skysparkle"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+  <a href="https://buy.stripe.com/00wcN48ak8ZHgdIghof7i00"><img src="https://img.shields.io/badge/Support_Skysparkle-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Support Skysparkle"></a>
 </p>
 
 > [!IMPORTANT]
@@ -95,9 +95,9 @@ Bug reports, station suggestions, translation fixes and pull requests are welcom
 
 ## ☕ Support
 
-Fogwave is free, open source and has no ads. If it is useful to you, you can support the project on [Ko-fi](https://ko-fi.com/skysparkle) — donations pay for the Skysparkle server and the time spent on the apps.
+Fogwave is free, open source and has no ads. If it is useful to you, you can [support the project](https://buy.stripe.com/00wcN48ak8ZHgdIghof7i00) — contributions pay for the Skysparkle server and the time spent on the apps.
 
-<a href="https://ko-fi.com/skysparkle"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+<a href="https://buy.stripe.com/00wcN48ak8ZHgdIghof7i00"><img src="https://img.shields.io/badge/Support_Skysparkle-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Support Skysparkle"></a>
 
 ## 📄 License
 
