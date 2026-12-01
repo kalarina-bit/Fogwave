@@ -140,7 +140,7 @@
     <string name="eq_freq_khz">%1$s kHz</string>
     <string name="support_title">Fogwave unterstützen</string>
     <string name="support_text">Fogwave ist kostenlos, quelloffen und werbefrei. Wenn dir die App gefällt, hilft eine kleine Spende, das Projekt weiterzuführen.</string>
-    <string name="support_button">Auf Ko-fi spenden</string>
+    <string name="support_button">Spenden</string>
 
     <!-- first-launch guide -->
     <string name="guide_skip">Überspringen</string>

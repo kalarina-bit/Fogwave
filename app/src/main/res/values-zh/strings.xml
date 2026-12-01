@@ -139,7 +139,7 @@
     <string name="eq_freq_khz">%1$s kHz</string>
     <string name="support_title">支持 Fogwave</string>
     <string name="support_text">Fogwave 免费、开源且无广告。如果你喜欢它，一笔小小的捐助能帮助项目持续下去。</string>
-    <string name="support_button">通过 Ko-fi 捐助</string>
+    <string name="support_button">捐助</string>
 
     <!-- first-launch guide -->
     <string name="guide_skip">跳过</string>

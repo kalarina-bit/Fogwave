@@ -142,7 +142,7 @@
     <string name="eq_freq_khz">%1$s кГц</string>
     <string name="support_title">Поддержать Fogwave</string>
     <string name="support_text">Fogwave бесплатное, с открытым кодом и без рекламы. Если приложение нравится, небольшое пожертвование помогает проекту развиваться.</string>
-    <string name="support_button">Пожертвовать через Ko-fi</string>
+    <string name="support_button">Пожертвовать</string>
 
     <!-- first-launch guide -->
     <string name="guide_skip">Пропустить</string>

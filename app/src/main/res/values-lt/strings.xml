@@ -142,7 +142,7 @@
     <string name="eq_freq_khz">%1$s kHz</string>
     <string name="support_title">Paremti Fogwave</string>
     <string name="support_text">Fogwave nemokama, atvirojo kodo ir be reklamų. Jei programėlė patinka, nedidelė auka padeda projektui gyvuoti.</string>
-    <string name="support_button">Paaukoti per Ko-fi</string>
+    <string name="support_button">Paaukoti</string>
 
     <!-- first-launch guide -->
     <string name="guide_skip">Praleisti</string>

@@ -51,7 +51,7 @@ import cc.skysparkle.fogwave.ui.theme.GeoColors
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 
 private const val REPOSITORY_URL = "https://github.com/kalarina-bit/Fogwave"
-private const val DONATE_URL = "https://ko-fi.com/skysparkle"
+private const val DONATE_URL = "https://buy.stripe.com/00wcN48ak8ZHgdIghof7i00"
 private const val PRIVACY_POLICY_URL = "https://skysparkle.cc/privacy?lang=en"
 
 @Composable

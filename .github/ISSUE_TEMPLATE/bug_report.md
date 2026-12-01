@@ -19,7 +19,7 @@ title: "[Bug] "
 **Environment**
 
 - App version:
-- Installed from: GitHub / F-Droid / Google Play
+- Installed from: GitHub / F-Droid / Obtainium
 - Device and Android version:
 - Station (if related):
 
