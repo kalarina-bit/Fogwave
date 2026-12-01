@@ -1,16 +1,30 @@
-<p>Bring Lithuania's favorite radio stations along, without the clutter. Fogwave makes it easy to tune in, listen in the background, and enjoy a clean, ad-free experience with no account or tracking required.</p>
+<p>Fogwave is a Lithuanian radio app for listening to live stations from Lithuania and Latvia in one tap. Pick a station and press play: there are no ads in the app, no account and no tracking.</p>
 
+<p><b>Lithuanian and Latvian radio stations</b></p>
 <ul>
-<li>Tune in to 14 stations from Lithuania and Latvia, including ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas, and Latvijas Radio.</li>
-<li>Keep listening while you use other apps, with controls on your lock screen, notifications, headphones, and Bluetooth.</li>
-<li>Enjoy your favorite sound with an equalizer, saved settings, loudness boost, and audio presets.</li>
-<li>Get back to listening easily with auto-reconnect when your stream or network drops.</li>
-<li>Take radio on the road with Android Auto support.</li>
-<li>Find stations your way with search, favorites, recently played and similar stations, and see the song that is on air.</li>
+<li>Lithuania: ZIP FM, M-1, M-1 Plius, Power Hit Radio, Power Hit Radio Gold, Lietus, Rock FM, Relax FM, Gold FM, RC, LRT Radijas and Žinių radijas.</li>
+<li>Latvia: Latvijas Radio 1 and Latvijas Radio 2.</li>
 </ul>
 
-<p>Choose a station and press play. Fogwave keeps audio running in the background and saves your equalizer settings for your next session. Its dark, uncluttered design is available in English, Russian, German, Japanese, Lithuanian, and Chinese.</p>
+<p>From pop hits and rock to news and talk radio, popular Lithuanian FM stations are streamed live as online radio, wherever you are.</p>
 
-<p>Whether you live in Lithuania, are visiting, or simply enjoy Lithuanian music and radio, Fogwave gives you a straightforward way to listen. It's open source, with no ads, tracking, or account required.</p>
+<p><b>Features</b></p>
+<ul>
+<li>Background playback: keep listening with the screen off and control the radio from the lock screen, the notification, headphones or Bluetooth.</li>
+<li>Android Auto: listen to Lithuanian radio in the car.</li>
+<li>Equalizer with presets, loudness boost and dynamics processing. Your sound settings are saved.</li>
+<li>Auto-reconnect when the stream drops or the network comes back.</li>
+<li>Favorites, recently played and similar stations matched by genre.</li>
+<li>Search to find a station in a tap, and see the song that is on air now.</li>
+<li>Calm dark design in English, Lithuanian, Russian, German, Japanese and Chinese.</li>
+</ul>
 
-<p>Download Fogwave and tune in to Lithuania.</p>
+<p><b>Made for</b></p>
+<ul>
+<li>People in Lithuania who want a simple radio app without clutter.</li>
+<li>Lithuanians abroad who miss radio from home, in the UK, Ireland, Norway or anywhere else.</li>
+<li>Visitors and anyone learning Lithuanian or enjoying Lithuanian music.</li>
+</ul>
+
+<p><b>Open source and private</b></p>
+<p>Fogwave is free and open-source software (GPL-3.0). It has no ads, no analytics and no account. Streams come straight from the stations, so their own programmes and adverts play as broadcast. Missing your favourite station? Suggest it in the issue tracker.</p>
