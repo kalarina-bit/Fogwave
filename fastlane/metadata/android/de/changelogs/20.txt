@@ -1,0 +1,4 @@
+• Neues F-Logo und Symbol
+• Neuer Standardstil Fogwave: Graphit mit weißen Akzenten; die anderen Farbstile bleiben
+• Grauer statt bläulicher Nebel
+• Bei Installation über Google Play bittet die App eventuell einmal um eine Bewertung

@@ -1,0 +1,4 @@
+• New F logo and icon
+• New default Fogwave style: graphite with white accents; the other colour styles stay
+• Grey fog instead of the bluish one
+• If you installed the app from Google Play, it may ask once for a rating

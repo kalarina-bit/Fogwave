@@ -1,0 +1,4 @@
+• Naujas F logotipas ir piktograma
+• Naujas numatytasis Fogwave stilius: grafitas su baltais akcentais; kiti spalvų stiliai liko
+• Pilkas rūkas vietoj melsvo
+• Jei programėlė įdiegta iš Google Play, ji gali vieną kartą paprašyti įvertinimo
