@@ -159,4 +159,10 @@
     <string name="guide_battery_button">Battery settings</string>
     <string name="guide_show">Show the guide</string>
     <string name="guide_show_subtitle">A quick tour of the app</string>
+    <!-- Asking Google Play users for a rating -->
+    <string name="rate_title">Enjoying %1$s?</string>
+    <string name="rate_text">If the app is useful to you, please rate it on Google Play. It takes a minute and helps other people find it.</string>
+    <string name="rate_now">Rate</string>
+    <string name="rate_later">Later</string>
+    <string name="rate_never">No thanks</string>
 </resources>

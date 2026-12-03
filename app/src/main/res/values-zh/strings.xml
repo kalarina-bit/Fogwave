@@ -157,4 +157,10 @@
     <string name="guide_battery_button">电池设置</string>
     <string name="guide_show">显示使用指南</string>
     <string name="guide_show_subtitle">快速了解本应用</string>
+    <!-- Asking Google Play users for a rating -->
+    <string name="rate_title">喜欢 %1$s 吗？</string>
+    <string name="rate_text">如果这个应用对你有帮助，请在 Google Play 上为它评分。只需一分钟，还能帮助更多人发现它。</string>
+    <string name="rate_now">去评分</string>
+    <string name="rate_later">以后再说</string>
+    <string name="rate_never">不用了</string>
 </resources>
