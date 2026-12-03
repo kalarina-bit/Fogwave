@@ -114,7 +114,7 @@ private const val TWO_PI = (2 * PI).toFloat()
 
 private fun wispBrush(wisp: Wisp, unit: Float, tint: Color, intensity: Float): Brush {
     // Part of the mist is paler, so the fog is not a flat single-color glow.
-    val color = lerp(tint, Color(0xFFDDE6FF), wisp.mix)
+    val color = lerp(tint, Color(0xFFE6E6EA), wisp.mix)
     val a = (wisp.alpha * intensity).coerceIn(0f, 1f)
     // Centered at the origin; drawWisp moves it into place.
     return Brush.radialGradient(

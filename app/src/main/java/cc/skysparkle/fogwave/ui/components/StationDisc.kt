@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -116,7 +117,8 @@ fun StationDisc(
                 center.y + radius * sin(end).toFloat()
             )
             drawCircle(color = accent, radius = stroke * 1.9f, center = knob)
-            drawCircle(color = Color.White, radius = stroke * 0.8f, center = knob)
+            // A white accent would hide a white dot, so the dot turns dark on light accents
+            drawCircle(color = if (accent.luminance() > 0.6f) colors.background else Color.White, radius = stroke * 0.8f, center = knob)
         }
 
         Box(
