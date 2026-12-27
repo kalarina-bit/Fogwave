@@ -19,7 +19,7 @@ media3 = "1.11.0"
 alataSdk = "v1.11.0"
 
 [libraries]
-alata-sdk = { group = "com.github.kalarina-bit.alata-android", name = "sdk", version.ref = "alataSdk" }
+alata-sdk = { group = "com.github.kalarina-bit", name = "alata-android", version.ref = "alataSdk" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

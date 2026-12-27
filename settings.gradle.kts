@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     mavenCentral()
     // The Alata library is published from its GitHub repository
     maven("https://jitpack.io") {
-      content { includeGroup("com.github.kalarina-bit.alata-android") }
+      content { includeModule("com.github.kalarina-bit", "alata-android") }
     }
   }
 }
