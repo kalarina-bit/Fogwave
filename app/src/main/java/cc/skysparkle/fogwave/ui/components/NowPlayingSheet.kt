@@ -30,9 +30,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,10 +50,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -65,6 +64,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -75,10 +75,15 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cc.skysparkle.fogwave.R
+import cc.skysparkle.fogwave.data.model.City
 import cc.skysparkle.fogwave.data.model.ExtraPlayerTab
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.player.AudioEffectsState
 import cc.skysparkle.fogwave.player.PlayerState
+import cc.skysparkle.fogwave.songs.HeardSong
+import cc.skysparkle.fogwave.songs.SongLog
+import cc.skysparkle.fogwave.songs.Songs
+import cc.skysparkle.fogwave.tuner.mhzIn
 import cc.skysparkle.fogwave.ui.theme.AppThemeState
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 import kotlin.math.roundToInt
@@ -95,6 +100,11 @@ fun NowPlayingSheet(
     onNext: () -> Unit,
     onClose: () -> Unit,
     onOpenEqualizer: () -> Unit,
+    onOpenTimer: () -> Unit,
+    timerOn: Boolean,
+    city: City,
+    songs: Songs,
+    onToggleSong: (HeardSong) -> Unit,
     audioEffects: AudioEffectsState,
     activeExtraTab: ExtraPlayerTab,
     onSelectExtraTab: (ExtraPlayerTab) -> Unit,
@@ -127,12 +137,6 @@ fun NowPlayingSheet(
         animationSpec = tween(700),
         label = "page_accent"
     )
-    val discScale by animateFloatAsState(
-        targetValue = if (isPlaying) 1f else 0.94f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-        label = "disc_scale"
-    )
-
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -144,7 +148,186 @@ fun NowPlayingSheet(
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val isTablet = maxWidth > 600.dp
-            val pageWidth = if (isTablet) Modifier.widthIn(max = 560.dp) else Modifier.fillMaxWidth()
+            val isFlat = maxHeight < 480.dp && maxWidth > maxHeight
+            val knobSide = maxHeight * 0.7f
+            val pageWidth = if (isFlat) Modifier.widthIn(max = 860.dp) else if (isTablet) Modifier.widthIn(max = 560.dp) else Modifier.fillMaxWidth()
+
+            // Name, status and keys: under the knob, or beside it on a phone turned on its side
+            val controls: @Composable () -> Unit = {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 24.dp, end = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(
+                            text = station.name,
+                            style = MaterialTheme.typography.headlineMedium.copy(color = colors.deepPurple),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        val mhz = station.mhzIn(city)
+                        Text(
+                            text = if (mhz != null) {
+                                stringResource(R.string.info_fm_line, stringResource(city.labelRes), formatMhz(mhz))
+                            } else {
+                                stationGenres(station)
+                            },
+                            style = MaterialTheme.typography.bodyMedium.copy(color = colors.onSurfaceVariant),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { context.shareStation(station, trackTitle) },
+                        modifier = Modifier.testTag("np_share_btn")
+                    ) {
+                        AppIcon(
+                            resId = R.drawable.ic_share,
+                            contentDescription = stringResource(R.string.share_content_desc),
+                            tint = colors.onSurface,
+                            size = 23.dp
+                        )
+                    }
+
+                    val favScale by animateFloatAsState(
+                        targetValue = if (isFavorite) 1.12f else 1f,
+                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                        label = "fav_scale"
+                    )
+                    IconButton(
+                        onClick = onToggleFavorite,
+                        modifier = Modifier
+                            .scale(favScale)
+                            .testTag("np_favorite_toggle")
+                    ) {
+                        AppIcon(
+                            resId = if (isFavorite) R.drawable.ic_heart_fill else R.drawable.ic_heart_outline,
+                            contentDescription = stringResource(
+                                if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites
+                            ),
+                            tint = if (isFavorite) colors.redFavorite else colors.onSurface,
+                            size = 23.dp
+                        )
+                    }
+                }
+
+                // What the radio is doing and the song, on one plate with the key that keeps it
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 18.dp, end = 12.dp, top = 12.dp)
+                        .heightIn(min = 60.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    MagicEye(state = playerState, size = 44.dp)
+                    Column(modifier = Modifier.weight(1f)) {
+                        val song = trackTitle.takeIf { isPlaying }
+                        Text(
+                            text = when {
+                                isError -> playerState.message
+                                isConnecting -> stringResource(R.string.player_connecting)
+                                !isPlaying -> stringResource(R.string.player_stopped)
+                                else -> song ?: stationDescription(station)
+                            },
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontSize = 16.sp,
+                                lineHeight = 21.sp,
+                                color = if (isError) colors.redFavorite else colors.onSurface
+                            ),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.testTag("np_track_title")
+                        )
+                        if (isPlaying) {
+                            Text(
+                                text = stringResource(R.string.status_on_air),
+                                style = MaterialTheme.typography.labelMedium.copy(color = colors.eye)
+                            )
+                        }
+                    }
+                    if (isPlaying && trackTitle != null) {
+                        val saved = songs.isSaved(trackTitle)
+                        IconButton(
+                            onClick = { onToggleSong(HeardSong(trackTitle, station.id, System.currentTimeMillis())) },
+                            modifier = Modifier.testTag("np_save_song")
+                        ) {
+                            AppIcon(
+                                resId = if (saved) R.drawable.ic_check else R.drawable.ic_add,
+                                contentDescription = stringResource(if (saved) R.string.song_remove else R.string.song_save),
+                                tint = if (saved) colors.primary else colors.onSurface,
+                                size = 23.dp
+                            )
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier
+                        .padding(top = 16.dp)
+                        .clip(RoundedCornerShape(15.dp))
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .padding(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    RadioKey(
+                        onClick = onPrevious, minHeight = 66.dp,
+                        modifier = Modifier
+                            .width(82.dp)
+                            .testTag("np_prev_btn")
+                    ) {
+                        AppIcon(
+                            resId = R.drawable.ic_skip_previous,
+                            contentDescription = stringResource(R.string.previous_station_content_desc),
+                            tint = colors.onSurface,
+                            size = 26.dp
+                        )
+                    }
+                    RadioKey(
+                        onClick = onTogglePlay, lit = true, minHeight = 66.dp,
+                        modifier = Modifier
+                            .width(112.dp)
+                            .testTag("np_play_btn")
+                    ) {
+                        if (isConnecting) {
+                            val connecting = stringResource(R.string.player_connecting)
+                            CircularProgressIndicator(
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .semantics { contentDescription = connecting },
+                                color = colors.onAccentLavender,
+                                strokeWidth = 3.dp
+                            )
+                        } else {
+                            AppIcon(
+                                resId = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play,
+                                contentDescription = stringResource(
+                                    if (isPlaying) R.string.pause_content_desc else R.string.play_content_desc
+                                ),
+                                tint = colors.onAccentLavender,
+                                size = 32.dp
+                            )
+                        }
+                    }
+                    RadioKey(
+                        onClick = onNext, minHeight = 66.dp,
+                        modifier = Modifier
+                            .width(82.dp)
+                            .testTag("np_next_btn")
+                    ) {
+                        AppIcon(
+                            resId = R.drawable.ic_skip_next,
+                            contentDescription = stringResource(R.string.next_station_content_desc),
+                            tint = colors.onSurface,
+                            size = 26.dp
+                        )
+                    }
+                }
+            }
 
             Box(
                 modifier = Modifier
@@ -157,29 +340,7 @@ fun NowPlayingSheet(
                     .pointerInput(Unit) { detectTapGestures { } }
                     .testTag("now_playing_sheet")
             ) {
-                // Fog in the station's color drifts behind the disc and fades into the page.
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(620.dp)
-                        .fadeOutBottom(from = 0.5f)
-                ) {
-                    FogLayer(
-                        tint = accent,
-                        intensity = if (isPlaying) 0.9f else 0.45f,
-                        modifier = Modifier.matchParentSize()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    0f to colors.background.copy(alpha = 0.35f),
-                                    0.3f to Color.Transparent
-                                )
-                            )
-                    )
-                }
+                HomeBackdrop(tint = accent, onAir = isPlaying, height = 440.dp)
 
                 Column(
                     modifier = Modifier
@@ -200,199 +361,50 @@ fun NowPlayingSheet(
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Closed by swiping down or the system Back gesture.
+                        // Closed by swiping down or the system Back gesture as well
+                        IconButton(onClick = onClose, modifier = Modifier.testTag("np_close")) {
+                            AppIcon(
+                                resId = R.drawable.ic_chevron_left,
+                                contentDescription = stringResource(R.string.close_content_desc),
+                                tint = colors.onSurface,
+                                size = 24.dp,
+                                modifier = Modifier.rotate(-90f)
+                            )
+                        }
                         Spacer(modifier = Modifier.weight(1f))
+                        IconButton(onClick = onOpenTimer, modifier = Modifier.testTag("np_timer")) {
+                            AppIcon(
+                                resId = R.drawable.ic_alarm,
+                                contentDescription = stringResource(R.string.timer_title),
+                                tint = if (timerOn) colors.primary else colors.onSurface,
+                                size = 23.dp
+                            )
+                        }
                         IconButton(onClick = onOpenEqualizer, modifier = Modifier.testTag("np_equalizer_toggle")) {
                             AppIcon(
                                 resId = R.drawable.ic_equalizer,
                                 contentDescription = stringResource(R.string.equalizer_content_desc),
                                 tint = if (audioEffects.equalizerEnabled) colors.primary else colors.onSurface,
-                                size = 22.dp
+                                size = 23.dp
                             )
                         }
                     }
 
-                    StationDisc(
-                        station = station,
-                        isPlaying = isPlaying,
-                        glow = false,
-                        modifier = Modifier
-                            .padding(top = 12.dp, bottom = 20.dp)
-                            .fillMaxWidth(if (isTablet) 0.6f else 0.74f)
-                            .scale(discScale)
-                    )
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            LiveLabel(active = isPlaying)
-                            Text(
-                                text = station.name,
-                                style = MaterialTheme.typography.headlineSmall.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 22.sp,
-                                    letterSpacing = (-0.4).sp,
-                                    color = colors.deepPurple
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = "${station.bitrate} • ${stationGenres(station)}",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontSize = 12.sp,
-                                    color = colors.onSurfaceVariant
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                    if (isFlat) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TunerKnob(station, onNext, onPrevious, Modifier.padding(start = 16.dp).size(knobSide))
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { controls() }
                         }
-
-                        IconButton(
-                            onClick = { context.shareStation(station, trackTitle) },
-                            modifier = Modifier.testTag("np_share_btn")
-                        ) {
-                            AppIcon(
-                                resId = R.drawable.ic_share,
-                                contentDescription = stringResource(R.string.share_content_desc),
-                                tint = colors.onSurface,
-                                size = 21.dp
-                            )
-                        }
-
-                        val favScale by animateFloatAsState(
-                            targetValue = if (isFavorite) 1.15f else 1f,
-                            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                            label = "fav_scale"
+                    } else {
+                        TunerKnob(
+                            station = station,
+                            onNext = onNext,
+                            onPrevious = onPrevious,
+                            modifier = Modifier
+                                .padding(top = 4.dp, bottom = 14.dp)
+                                .fillMaxWidth(if (isTablet) 0.6f else 0.76f)
                         )
-                        IconButton(
-                            onClick = onToggleFavorite,
-                            modifier = Modifier
-                                .scale(favScale)
-                                .testTag("np_favorite_toggle")
-                        ) {
-                            AppIcon(
-                                resId = if (isFavorite) R.drawable.ic_heart_fill else R.drawable.ic_heart_outline,
-                                contentDescription = stringResource(
-                                    if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites
-                                ),
-                                tint = if (isFavorite) colors.redFavorite else colors.onSurface,
-                                size = 22.dp
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(22.dp))
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        AppIcon(resId = R.drawable.ic_music_note, tint = colors.onSurfaceVariant, size = 13.dp)
-                        Text(
-                            text = stringResource(R.string.now_playing_label),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 10.5.sp,
-                                letterSpacing = 1.2.sp,
-                                color = colors.onSurfaceVariant
-                            )
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = when {
-                            isError -> playerState.message
-                            isConnecting -> stringResource(R.string.player_connecting)
-                            !isPlaying -> stringResource(R.string.player_stopped)
-                            else -> trackTitle ?: stationDescription(station)
-                        },
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 16.sp,
-                            lineHeight = 21.sp,
-                            textAlign = TextAlign.Center,
-                            color = if (isError) colors.redFavorite else colors.onSurface
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier
-                            .padding(horizontal = 32.dp)
-                            .heightIn(min = 42.dp)
-                            .testTag("np_track_title")
-                    )
-
-                    Spacer(modifier = Modifier.height(18.dp))
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(28.dp)
-                    ) {
-                        IconButton(
-                            onClick = onPrevious,
-                            modifier = Modifier
-                                .size(52.dp)
-                                .testTag("np_prev_btn")
-                        ) {
-                            AppIcon(
-                                resId = R.drawable.ic_skip_previous,
-                                contentDescription = stringResource(R.string.previous_station_content_desc),
-                                tint = colors.onSurface,
-                                size = 28.dp
-                            )
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .size(76.dp)
-                                .shadow(14.dp, CircleShape, ambientColor = colors.accentLavender, spotColor = colors.accentLavender)
-                                .clip(CircleShape)
-                                .background(colors.accentLavender)
-                                .clickable(role = Role.Button) { onTogglePlay() }
-                                .testTag("np_play_btn"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (isConnecting) {
-                                val connecting = stringResource(R.string.player_connecting)
-                                CircularProgressIndicator(
-                                    modifier = Modifier
-                                        .size(32.dp)
-                                        .semantics { contentDescription = connecting },
-                                    color = colors.onAccentLavender,
-                                    strokeWidth = 3.dp
-                                )
-                            } else {
-                                AppIcon(
-                                    resId = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play,
-                                    contentDescription = stringResource(
-                                        if (isPlaying) R.string.pause_content_desc else R.string.play_content_desc
-                                    ),
-                                    tint = colors.onAccentLavender,
-                                    size = 32.dp
-                                )
-                            }
-                        }
-
-                        IconButton(
-                            onClick = onNext,
-                            modifier = Modifier
-                                .size(52.dp)
-                                .testTag("np_next_btn")
-                        ) {
-                            AppIcon(
-                                resId = R.drawable.ic_skip_next,
-                                contentDescription = stringResource(R.string.next_station_content_desc),
-                                tint = colors.onSurface,
-                                size = 28.dp
-                            )
-                        }
+                        controls()
                     }
 
                     Spacer(modifier = Modifier.height(28.dp))
@@ -400,6 +412,9 @@ fun NowPlayingSheet(
                     ExtraPanel(
                         station = station,
                         playerState = playerState,
+                        city = city,
+                        songs = songs,
+                        onToggleSong = onToggleSong,
                         activeExtraTab = activeExtraTab,
                         onSelectExtraTab = onSelectExtraTab,
                         recents = recents,
@@ -412,11 +427,14 @@ fun NowPlayingSheet(
     }
 }
 
-/** Lower card of the player: recent and similar stations, station info. */
+/** Lower card of the player: songs, recent and similar stations, station info. */
 @Composable
 private fun ExtraPanel(
     station: RadioStation,
     playerState: PlayerState,
+    city: City,
+    songs: Songs,
+    onToggleSong: (HeardSong) -> Unit,
     activeExtraTab: ExtraPlayerTab,
     onSelectExtraTab: (ExtraPlayerTab) -> Unit,
     recents: List<RadioStation>,
@@ -429,51 +447,36 @@ private fun ExtraPanel(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
-            .clip(RoundedCornerShape(28.dp))
+            .clip(PanelShape)
             .background(colors.surfaceContainer)
-            .border(1.dp, colors.outlineVariant, RoundedCornerShape(28.dp))
-            .padding(vertical = 10.dp),
+            .border(1.dp, colors.outlineVariant, PanelShape)
+            .padding(top = 4.dp, bottom = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .size(width = 40.dp, height = 4.dp)
-                .clip(CircleShape)
-                .background(colors.outlineVariant)
-        )
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             ExtraPlayerTab.entries.forEach { tab ->
                 val isSelected = tab == activeExtraTab
-                val bg by animateColorAsState(
-                    targetValue = if (isSelected) colors.accentLavender else colors.surfaceContainerHigh,
-                    label = "extra_tab_bg"
-                )
-                val fg by animateColorAsState(
-                    targetValue = if (isSelected) colors.onAccentLavender else colors.onSurfaceVariant,
-                    label = "extra_tab_fg"
-                )
-                Box(
+                RadioKey(
+                    onClick = { onSelectExtraTab(tab) },
+                    held = isSelected,
+                    role = Role.Tab,
+                    minHeight = 44.dp,
+                    horizontalPadding = 13.dp,
                     modifier = Modifier
-                        .clip(CircleShape)
-                        .background(bg)
-                        .clickable { onSelectExtraTab(tab) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                        .testTag("extra_tab_${tab.name.lowercase()}"),
-                    contentAlignment = Alignment.Center
+                        .testTag("extra_tab_${tab.name.lowercase()}")
+                        .semantics { selected = isSelected }
                 ) {
                     Text(
                         text = stringResource(tab.titleRes),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 12.5.sp,
-                            color = fg
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = 13.sp,
+                            color = if (isSelected) colors.primary else colors.onSurfaceVariant
                         ),
                         maxLines = 1
                     )
@@ -488,6 +491,35 @@ private fun ExtraPanel(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             when (activeExtraTab) {
+                ExtraPlayerTab.SONGS -> {
+                    val heard = remember(songs, station) { songs.history.filter { it.stationId == station.id }.take(20) }
+                    if (heard.isEmpty()) {
+                        EmptyHint(stringResource(R.string.songs_empty))
+                    } else {
+                        heard.forEach { song ->
+                            SongRow(
+                                song = song,
+                                detail = formatTime(song.heardAt),
+                                saved = songs.isSaved(song.title),
+                                onToggle = { onToggleSong(song) }
+                            )
+                        }
+                        val context = LocalContext.current
+                        RadioKey(
+                            onClick = { SongLog.clearHistory(context) },
+                            modifier = Modifier
+                                .padding(top = 10.dp)
+                                .testTag("songs_clear")
+                        ) {
+                            AppIcon(R.drawable.ic_delete, tint = LocalGeoColors.current.onSurfaceVariant, size = 18.dp)
+                            Text(
+                                stringResource(R.string.songs_clear),
+                                style = MaterialTheme.typography.labelLarge.copy(color = LocalGeoColors.current.onSurfaceVariant)
+                            )
+                        }
+                    }
+                }
+
                 ExtraPlayerTab.RECENT -> {
                     if (recents.isEmpty()) {
                         EmptyHint(stringResource(R.string.recent_empty))
@@ -497,6 +529,7 @@ private fun ExtraPanel(
                                 station = s,
                                 isCurrent = false,
                                 isPlaying = false,
+                                city = city,
                                 onClick = { onSelectStation(s) }
                             )
                         }
@@ -512,8 +545,8 @@ private fun ExtraPanel(
                                 station = s,
                                 isCurrent = false,
                                 isPlaying = false,
-                                onClick = { onSelectStation(s) },
-                                subtitle = "${stationDescription(s)} • ${stationGenres(s)}"
+                                city = city,
+                                onClick = { onSelectStation(s) }
                             )
                         }
                     }
@@ -580,7 +613,6 @@ private fun InfoRow(key: String, value: String) {
         Text(
             text = key,
             style = MaterialTheme.typography.bodySmall.copy(
-                fontWeight = FontWeight.SemiBold,
                 color = LocalGeoColors.current.onSurfaceVariant
             )
         )
@@ -588,7 +620,7 @@ private fun InfoRow(key: String, value: String) {
         Text(
             text = value,
             style = MaterialTheme.typography.bodySmall.copy(
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight(600),
                 color = LocalGeoColors.current.deepPurple,
                 textAlign = TextAlign.End
             ),
@@ -613,14 +645,13 @@ private fun InfoLinkRow(key: String, label: String, description: String, onClick
         Text(
             text = key,
             style = MaterialTheme.typography.bodySmall.copy(
-                fontWeight = FontWeight.SemiBold,
                 color = colors.onSurfaceVariant
             )
         )
         Text(
             text = "$label \u2197",
             style = MaterialTheme.typography.bodySmall.copy(
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight(600),
                 color = colors.accentLavender,
                 textAlign = TextAlign.End,
                 textDecoration = TextDecoration.Underline

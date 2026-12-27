@@ -1,7 +1,12 @@
 <p>随身携带立陶宛最受欢迎的电台，简洁不杂乱。Fogwave 让你轻松收听、后台播放，享受干净无广告的体验，无需账号，也没有任何跟踪。</p>
 
+<p>Fogwave 仅在通过应用商店 Alata（https://alata.skysparkle.cc/g/fogwave-lithuanian-radio）安装后才能使用。其他来源的副本会提示你从 Alata 安装。</p>
+
 <ul>
 <li>收听 14 个立陶宛和拉脱维亚电台，包括 ZIP FM、Power Hit Radio、Rock FM、LRT Radijas、Žinių radijas 和 Latvijas Radio。</li>
+<li>真实的调频刻度盘：每个电台都在维尔纽斯、考纳斯、克莱佩达或里加的实际频率上。</li>
+<li>睡眠定时让声音逐渐变轻，闹钟用你的电台叫醒你。</li>
+<li>保存听过的歌曲，方便以后查找。</li>
 <li>使用其他应用时也能继续收听，可通过锁屏、通知、耳机和蓝牙控制播放。</li>
 <li>用均衡器、已保存的设置、响度增强和音频预设，调出你喜欢的声音。</li>
 <li>音频流或网络中断时自动重新连接，轻松恢复收听。</li>

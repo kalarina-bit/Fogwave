@@ -2,20 +2,18 @@
     <string name="app_name">Fogwave</string>
 
     <string name="about_version">版本 %1$s</string>
-    <string name="about_description">音质清晰、几何设计和谐统一的快速优雅网络电台播放器。</string>
+    <string name="about_description">立陶宛和拉脱维亚电台，配有真实的调频刻度：每个电台都在自己的频率上。</string>
     <string name="about_my_repository">我的仓库</string>
     <string name="about_open_in_browser">在浏览器中打开</string>
     <string name="fogwave_logo_content_desc">Fogwave 标志</string>
 
     <string name="player_connecting">正在连接…</string>
     <string name="player_stopped">已停止</string>
-    <string name="now_playing_label">正在播放</string>
     <string name="close_content_desc">关闭</string>
     <string name="equalizer_content_desc">均衡器</string>
     <string name="equalizer_title">均衡器</string>
     <string name="equalizer_on">开</string>
     <string name="equalizer_off">关</string>
-    <string name="equalizer_sound_section">音效</string>
     <string name="equalizer_custom_preset">自定义</string>
     <string name="equalizer_unavailable">此设备不支持均衡器。</string>
     <string name="equalizer_reset">重置</string>
@@ -35,7 +33,7 @@
     <string name="info_genre">类型</string>
     <string name="info_quality">音质</string>
     <string name="info_fm">FM</string>
-    <string name="info_fm_line">%1$s · %2$s MHz</string>
+    <string name="info_fm_line">%1$s, %2$s MHz</string>
     <string name="info_fm_online_only">仅限在线</string>
     <string name="info_schedule">节目与时间表</string>
     <string name="info_open_website">打开电台网站</string>
@@ -56,7 +54,7 @@
     <string name="tab_favorites">收藏</string>
     <string name="tab_about">关于</string>
 
-    <string name="extra_tab_recent">最近播放</string>
+    <string name="extra_tab_recent">最近</string>
     <string name="extra_tab_similar">相似电台</string>
     <string name="extra_tab_info">信息</string>
     <string name="stream_unavailable">音频流暂时不可用</string>
@@ -111,7 +109,6 @@
     <string name="eq_preset_pop">流行</string>
     <string name="eq_preset_rock">摇滚</string>
 
-    <string name="live_label">直播</string>
     <string name="search_content_desc">搜索</string>
     <string name="search_hint">搜索电台</string>
     <string name="search_results_title">搜索结果</string>
@@ -132,7 +129,7 @@
     <string name="app_style_device">设备</string>
     <string name="app_style_device_hint">颜色取自壁纸（Material You），并随壁纸变化。</string>
     <string name="station_fog_title">电台颜色的雾</string>
-    <string name="station_fog_subtitle">雾和唱片周围的圆环会变成正在播放电台的颜色</string>
+    <string name="station_fog_subtitle">雾和森林会变成正在播放电台的颜色</string>
     <!-- Equalizer value labels; %1$s is the formatted number -->
     <string name="eq_gain_db">%1$s dB</string>
     <string name="eq_freq_hz">%1$s Hz</string>
@@ -148,19 +145,54 @@
     <string name="guide_page_of">第 %1$d 页，共 %2$d 页</string>
     <string name="guide_welcome_title">欢迎使用 Fogwave</string>
     <string name="guide_welcome_text">立陶宛和拉脱维亚电台尽在一处。免费、开源、无广告、无追踪。</string>
-    <string name="guide_listen_title">点按电台即可收听</string>
-    <string name="guide_listen_text">播放器会全屏打开。向下滑动即可一边收听一边浏览。点按爱心把电台加入收藏，或用搜索快速找到电台。</string>
-    <string name="guide_info_title">了解每个电台</string>
-    <string name="guide_info_text">播放器的“信息”标签页显示FM频率以及电台节目与时间表的链接。均衡器可按耳机或汽车调整音效。</string>
+    <string name="guide_listen_title">转动刻度盘</string>
+    <string name="guide_listen_text">拖动红色指针，它会停在最近的电台。在刻度盘下方选择城市，频率随之改变。也可以直接点击列表中的电台。</string>
     <string name="guide_background_title">音乐不停歇</string>
     <string name="guide_background_text">可通过通知、耳机或 Android Auto 控制电台。如果熄屏后停止播放，请允许 Fogwave 不受电池限制地运行。</string>
     <string name="guide_battery_button">电池设置</string>
     <string name="guide_show">显示使用指南</string>
     <string name="guide_show_subtitle">快速了解本应用</string>
     <!-- Asking Google Play users for a rating -->
-    <string name="rate_title">喜欢 %1$s 吗？</string>
-    <string name="rate_text">如果这个应用对你有帮助，请在 Google Play 上为它评分。只需一分钟，还能帮助更多人发现它。</string>
-    <string name="rate_now">去评分</string>
-    <string name="rate_later">以后再说</string>
-    <string name="rate_never">不用了</string>
+    <string name="unit_mhz">MHz</string>
+    <string name="tuner_online">网络</string>
+    <string name="status_on_air">直播中</string>
+    <string name="dial_content_desc">调频刻度盘</string>
+    <string name="knob_content_desc">调台旋钮</string>
+    <string name="extra_tab_songs">歌曲</string>
+    <string name="songs_empty">此电台播放过的歌曲和时间会显示在这里。部分电台不发送歌名。</string>
+    <string name="songs_saved_title">已保存的歌曲</string>
+    <string name="song_save">保存歌曲</string>
+    <string name="song_remove">移除歌曲</string>
+    <string name="song_search">在网上搜索</string>
+    <string name="timer_title">定时与闹钟</string>
+    <string name="sleep_title">睡眠定时</string>
+    <string name="sleep_text">电台会逐渐变轻并自动停止。</string>
+    <string name="sleep_minutes">%1$d 分钟</string>
+    <string name="sleep_extend">+%1$d 分钟</string>
+    <string name="sleep_cancel">关闭</string>
+    <string name="alarm_title">闹钟</string>
+    <string name="alarm_text">用你选的电台叫醒你。如果无法播放，则响起手机闹铃。</string>
+    <string name="alarm_change_time">更改时间</string>
+    <string name="alarm_set">设定</string>
+    <string name="alarm_next">下次响铃：%1$s</string>
+    <string name="alarm_once">只响一次。选择星期可重复。</string>
+    <string name="alarm_repeats">在所选日期重复。</string>
+    <string name="alarm_permission">需要允许 Fogwave 准时响铃，否则闹钟不会响。</string>
+    <string name="alarm_permission_button">允许</string>
+    <string name="alarm_stop">我醒了</string>
+    <string name="alarm_snooze">再睡 %1$d 分钟</string>
+    <string name="guide_timer_title">伴你入睡，叫你起床</string>
+    <string name="guide_timer_text">点击上方的时钟可设置睡眠定时，以及用电台叫醒你的闹钟。听过的歌曲会留在播放器里，方便以后查找。</string>
+    <string name="songs_clear">清除历史</string>
+    <string name="store_title">Fogwave 需要 Alata</string>
+    <string name="store_missing">请安装应用商店 Alata，然后从中获取 Fogwave。</string>
+    <string name="store_not_genuine">此设备上的 Alata 不是官方版本。请从 Alata 网站获取。</string>
+    <string name="store_not_from">此副本不是通过 Alata 安装的。请将其卸载，然后从 Alata 安装 Fogwave。</string>
+    <string name="store_not_listed">Alata 目录中目前没有 Fogwave。请稍后再试。</string>
+    <string name="store_offline">首次验证需要联网。请连接网络后重试。</string>
+    <string name="store_get">获取 Alata</string>
+    <string name="store_open">打开 Alata</string>
+    <string name="store_retry">重新检查</string>
+    <string name="store_page">Fogwave 页面</string>
+    <string name="store_open_page">在 Alata 中打开</string>
 </resources>

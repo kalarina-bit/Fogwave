@@ -3,6 +3,7 @@ package cc.skysparkle.fogwave.ui.components
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,9 +21,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,10 +35,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -45,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import cc.skysparkle.fogwave.BuildConfig
 import cc.skysparkle.fogwave.R
 import cc.skysparkle.fogwave.ui.screens.Onboarding
+import cc.skysparkle.fogwave.ui.screens.switchColors
 import cc.skysparkle.fogwave.ui.theme.AppStyle
 import cc.skysparkle.fogwave.ui.theme.AppThemeState
 import cc.skysparkle.fogwave.ui.theme.GeoColors
@@ -62,7 +69,7 @@ fun AboutPanel(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         AppHeader()
@@ -120,62 +127,37 @@ fun AboutPanel(modifier: Modifier = Modifier) {
     }
 }
 
-/** Logo, name and version in one row, the description underneath. */
+/** The receiver itself with the version, and a line about the app. */
 @Composable
 private fun AppHeader() {
     val colors = LocalGeoColors.current
-    GroupCard(contentPadding = 16.dp) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Box(
+    GroupCard {
+        Box {
+            Image(
+                painterResource(R.drawable.radio_wide),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(52.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.primaryContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                AppIcon(
-                    resId = R.drawable.ic_fogwave_logo,
-                    contentDescription = stringResource(R.string.fogwave_logo_content_desc),
-                    size = 40.dp
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 21.sp,
-                        letterSpacing = (-0.4).sp,
-                        color = colors.deepPurple
-                    )
-                )
-                // Comes straight from versionName in app/build.gradle.kts, so it can never drift.
-                Text(
-                    text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp,
-                        color = colors.primary
-                    ),
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colors.primaryContainer)
-                        .padding(horizontal = 9.dp, vertical = 3.dp)
-                        .testTag("about_version")
-                )
-            }
+                    .fillMaxWidth()
+                    .aspectRatio(1.5f)
+            )
+            // Comes straight from versionName in app/build.gradle.kts, so it can never drift.
+            Text(
+                text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+                style = MaterialTheme.typography.labelMedium.copy(color = colors.onSurface),
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(12.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color.Black.copy(alpha = 0.45f))
+                    .padding(horizontal = 9.dp, vertical = 4.dp)
+                    .testTag("about_version")
+            )
         }
         Text(
             text = stringResource(R.string.about_description),
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 13.sp,
-                lineHeight = 19.sp,
-                color = colors.onSurfaceVariant
-            ),
-            modifier = Modifier.padding(top = 12.dp)
+            style = MaterialTheme.typography.bodyMedium.copy(color = colors.onSurfaceVariant),
+            modifier = Modifier.padding(16.dp)
         )
     }
 }
@@ -192,7 +174,7 @@ private fun SupportCard(onDonate: () -> Unit) {
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(colors.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
@@ -200,32 +182,22 @@ private fun SupportCard(onDonate: () -> Unit) {
             }
             Column(modifier = Modifier.weight(1f)) {
                 RowTitle(stringResource(R.string.support_title))
-                RowSubtitle(stringResource(R.string.support_text), maxLines = 4)
+                RowSubtitle(stringResource(R.string.support_text), maxLines = 6)
             }
         }
-        Row(
+        RadioKey(
+            onClick = onDonate,
+            lit = true,
+            onClickLabel = stringResource(R.string.about_open_in_browser),
             modifier = Modifier
                 .padding(top = 14.dp)
                 .fillMaxWidth()
-                .height(46.dp)
-                .clip(CircleShape)
-                .background(colors.accentLavender)
-                .clickable(
-                    onClickLabel = stringResource(R.string.about_open_in_browser),
-                    role = Role.Button,
-                    onClick = onDonate
-                )
-                .testTag("donate_button"),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                .testTag("donate_button")
         ) {
             AppIcon(resId = R.drawable.ic_heart_fill, tint = colors.onAccentLavender, size = 18.dp)
             Text(
                 text = stringResource(R.string.support_button),
-                style = MaterialTheme.typography.labelLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onAccentLavender
-                )
+                style = MaterialTheme.typography.labelLarge.copy(color = colors.onAccentLavender)
             )
         }
     }
@@ -320,7 +292,8 @@ private fun StyleSwatch(
                 color = if (selected) colors.deepPurple else colors.onSurfaceVariant
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 11.sp)
         )
     }
 }
@@ -347,20 +320,13 @@ private fun StationFogRow() {
         RowIcon(R.drawable.ic_mc_fog)
         Column(modifier = Modifier.weight(1f)) {
             RowTitle(stringResource(R.string.station_fog_title))
-            RowSubtitle(stringResource(R.string.station_fog_subtitle), maxLines = 3)
+            RowSubtitle(stringResource(R.string.station_fog_subtitle), maxLines = 4)
         }
         // The row handles the tap, so the switch itself only shows the state
         Switch(
             checked = checked,
             onCheckedChange = null,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = colors.onAccentLavender,
-                checkedTrackColor = colors.accentLavender,
-                checkedBorderColor = colors.accentLavender,
-                uncheckedThumbColor = colors.onSurfaceVariant,
-                uncheckedTrackColor = colors.surfaceContainerHigh,
-                uncheckedBorderColor = colors.outline
-            )
+            colors = switchColors()
         )
     }
 }
@@ -415,7 +381,7 @@ private fun RowIcon(@DrawableRes iconRes: Int) {
     Box(
         modifier = Modifier
             .size(36.dp)
-            .clip(RoundedCornerShape(11.dp))
+            .clip(RoundedCornerShape(9.dp))
             .background(LocalGeoColors.current.primaryContainer),
         contentAlignment = Alignment.Center
     ) {
@@ -427,25 +393,17 @@ private fun RowIcon(@DrawableRes iconRes: Int) {
 private fun RowTitle(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.titleSmall.copy(
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.5.sp,
-            color = LocalGeoColors.current.deepPurple
-        ),
+        style = MaterialTheme.typography.titleSmall.copy(color = LocalGeoColors.current.deepPurple),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
     )
 }
 
 @Composable
-private fun RowSubtitle(text: String, maxLines: Int = 1) {
+private fun RowSubtitle(text: String, maxLines: Int = 2) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall.copy(
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
-            color = LocalGeoColors.current.onSurfaceVariant
-        ),
+        style = MaterialTheme.typography.bodySmall.copy(color = LocalGeoColors.current.onSurfaceVariant),
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis
     )
@@ -454,14 +412,11 @@ private fun RowSubtitle(text: String, maxLines: Int = 1) {
 @Composable
 private fun SectionLabel(text: String) {
     Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontWeight = FontWeight.Bold,
-            fontSize = 11.sp,
-            letterSpacing = 1.2.sp,
-            color = LocalGeoColors.current.onSurfaceVariant
-        ),
-        modifier = Modifier.padding(start = 6.dp, top = 8.dp)
+        text = text,
+        style = MaterialTheme.typography.titleLarge.copy(color = LocalGeoColors.current.onSurface),
+        modifier = Modifier
+            .padding(start = 4.dp, top = 12.dp)
+            .semantics { heading() }
     )
 }
 
@@ -474,9 +429,9 @@ private fun GroupCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(PanelShape)
             .background(LocalGeoColors.current.surfaceContainer)
-            .border(1.dp, LocalGeoColors.current.outlineVariant, RoundedCornerShape(22.dp))
+            .border(1.dp, LocalGeoColors.current.outlineVariant, PanelShape)
             .padding(contentPadding),
         content = content
     )

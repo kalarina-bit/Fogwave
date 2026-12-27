@@ -6,7 +6,10 @@ import android.os.PowerManager
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import cc.skysparkle.fogwave.StationShortcuts
+import cc.skysparkle.fogwave.alarm.AlarmStore
 import cc.skysparkle.fogwave.data.model.AppTab
+import cc.skysparkle.fogwave.data.model.City
 import cc.skysparkle.fogwave.data.model.ExtraPlayerTab
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.data.repository.RadioRepository
@@ -14,6 +17,8 @@ import cc.skysparkle.fogwave.player.AudioEffectsController
 import cc.skysparkle.fogwave.player.AudioEffectsState
 import cc.skysparkle.fogwave.player.PlayerState
 import cc.skysparkle.fogwave.player.RadioPlayerManager
+import cc.skysparkle.fogwave.songs.SongLog
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -136,6 +141,11 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     )
 
     init {
+        SongLog.load(application)
+        AlarmStore.load(application)
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.favoritesFlow.collect { StationShortcuts.update(application, repository.favoriteStations()) }
+        }
         viewModelScope.launch {
             playerManager.currentMediaId.collect { id ->
                 if (id != null && id != _currentStation.value?.id) {
@@ -193,20 +203,26 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun nextStation() {
-        val list = stations
-        if (list.isEmpty()) return
-        val currentIndex = list.indexOfFirst { it.id == _currentStation.value?.id }
-        val nextIndex = if (currentIndex in 0 until list.size - 1) currentIndex + 1 else 0
-        selectStation(list[nextIndex])
+    fun pause() = playerManager.pause()
+
+    fun nextStation() = step(+1)
+
+    fun previousStation() = step(-1)
+
+    /** One station to the right or to the left on the dial, around its ends. */
+    private fun step(by: Int) {
+        val order = repository.stationsAlongDial()
+        val index = order.indexOfFirst { it.id == _currentStation.value?.id }
+        selectStation(if (index < 0) order.first() else order[(index + by).mod(order.size)])
     }
 
-    fun previousStation() {
-        val list = stations
-        if (list.isEmpty()) return
-        val currentIndex = list.indexOfFirst { it.id == _currentStation.value?.id }
-        val prevIndex = if (currentIndex > 0) currentIndex - 1 else list.size - 1
-        selectStation(list[prevIndex])
+    val city: StateFlow<City> = repository.cityFlow
+
+    fun setCity(city: City) = repository.setCity(city)
+
+    /** From a shortcut of the launcher. */
+    fun playById(stationId: String) {
+        stations.find { it.id == stationId }?.let { selectStation(it) }
     }
 
     fun toggleFavorite(stationId: String? = _currentStation.value?.id) {

@@ -1,0 +1,5 @@
+• Important: from this version the app opens only when it is installed through the Alata store (alata.skysparkle.cc). Copies from other stores stop working
+• New look: a real receiver, every station stands at its own frequency
+• Frequencies of Vilnius, Kaunas, Klaipėda and Riga
+• Sleep timer and an alarm clock with your station
+• Songs you heard: save them and find them later

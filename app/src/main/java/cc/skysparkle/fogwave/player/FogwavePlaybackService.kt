@@ -1,18 +1,26 @@
 package cc.skysparkle.fogwave.player
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.media.AudioManager
+import android.media.Ringtone
+import android.media.RingtoneManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.wifi.WifiManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.OptIn
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.ForwardingSimpleBasePlayer
@@ -25,6 +33,7 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaLibraryService.LibraryParams
@@ -33,8 +42,12 @@ import androidx.media3.session.MediaSession
 import cc.skysparkle.fogwave.BuildConfig
 import cc.skysparkle.fogwave.MainActivity
 import cc.skysparkle.fogwave.R
+import cc.skysparkle.fogwave.Store
+import cc.skysparkle.fogwave.alarm.AlarmStore
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.data.repository.RadioRepository
+import cc.skysparkle.fogwave.songs.HeardSong
+import cc.skysparkle.fogwave.songs.SongLog
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
@@ -44,6 +57,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @OptIn(UnstableApi::class)
@@ -52,9 +66,6 @@ class FogwavePlaybackService : MediaLibraryService() {
     private lateinit var repository: RadioRepository
     private lateinit var player: ExoPlayer
 
-    // Station order for next/previous from the notification, a headset or the car; sorted once,
-    // like the grid in the app.
-    private var stationOrder: List<RadioStation> = emptyList()
     private var audioEffectsEngine: AudioEffectsEngine? = null
 
     private val serviceScope = CoroutineScope(Dispatchers.Main.immediate + SupervisorJob())
@@ -81,6 +92,11 @@ class FogwavePlaybackService : MediaLibraryService() {
     // backoff delay would stall while the CPU sleeps. These are held only while a reconnect is pending.
     private var reconnectWakeLock: PowerManager.WakeLock? = null
     private var reconnectWifiLock: WifiManager.WifiLock? = null
+
+    private var alarmJob: Job? = null
+    private var alarmTone: Ringtone? = null
+    private var alarmVolume = 1f
+    private var sleepVolume = 1f
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var destroyed = false
@@ -129,10 +145,17 @@ class FogwavePlaybackService : MediaLibraryService() {
             pageSize: Int,
             params: LibraryParams?
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
-            if (parentId != ROOT_ID) {
-                return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
+            val favorites = repository.favoriteStations()
+            val items = when (parentId) {
+                // The car shows folders of the root as tabs; with no favorites one list is enough
+                ROOT_ID -> if (favorites.isEmpty()) stationItems(repository.stations) else listOf(
+                    folder(FAVORITES_ID, R.string.tab_favorites),
+                    folder(STATIONS_ID, R.string.stations_title)
+                )
+                FAVORITES_ID -> stationItems(favorites)
+                STATIONS_ID -> stationItems(repository.stations)
+                else -> return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
             }
-            val items = repository.stations.map { it.toMediaItem(this@FogwavePlaybackService) }
             return Futures.immediateFuture(LibraryResult.ofItemList(ImmutableList.copyOf(items), params))
         }
 
@@ -162,6 +185,20 @@ class FogwavePlaybackService : MediaLibraryService() {
         }
     }
 
+    private fun stationItems(stations: List<RadioStation>): List<MediaItem> = stations.map { it.toMediaItem(this) }
+
+    private fun folder(id: String, title: Int): MediaItem = MediaItem.Builder()
+        .setMediaId(id)
+        .setMediaMetadata(
+            MediaMetadata.Builder()
+                .setTitle(getString(title))
+                .setIsBrowsable(true)
+                .setIsPlayable(false)
+                .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_RADIO_STATIONS)
+                .build()
+        )
+        .build()
+
     private fun resolveStation(item: MediaItem): RadioStation {
         val stations = repository.stations
         val query = item.requestMetadata.searchQuery?.trim().orEmpty()
@@ -176,6 +213,7 @@ class FogwavePlaybackService : MediaLibraryService() {
 
     private fun onNewRequest(item: MediaItem) {
         Log.d(TAG, "MediaItem resolved: mediaId=${item.mediaId}")
+        endAlarm()
         lastRequestedItem = item
         retryJob?.cancel()
         retryAttempt = 0
@@ -183,7 +221,7 @@ class FogwavePlaybackService : MediaLibraryService() {
     }
 
     private fun switchStation(step: Int) {
-        val order = stationOrder.ifEmpty { repository.stations }
+        val order = repository.stationsAlongDial()
         val currentId = player.currentMediaItem?.mediaId ?: lastRequestedItem?.mediaId
         val index = order.indexOfFirst { it.id == currentId }
         val target = if (index < 0) order.first() else order[(index + step).mod(order.size)]
@@ -257,7 +295,15 @@ class FogwavePlaybackService : MediaLibraryService() {
                 retryAttempt = 0
                 retryJob?.cancel()
                 releaseReconnectLocks()
+                stopAlarmTone()
             }
+        }
+
+        override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
+            val item = player.currentMediaItem ?: return
+            if (!player.playWhenReady) return
+            val title = songTitle(mediaMetadata.title?.toString(), item.mediaMetadata.title?.toString()) ?: return
+            SongLog.heard(this@FogwavePlaybackService, HeardSong(title, item.mediaId, System.currentTimeMillis()))
         }
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -272,6 +318,7 @@ class FogwavePlaybackService : MediaLibraryService() {
                 retryJob?.cancel()
                 waitingForNetwork = false
                 releaseReconnectLocks()
+                endAlarm()
                 pausedAtMs = SystemClock.elapsedRealtime()
                 return
             }
@@ -316,7 +363,8 @@ class FogwavePlaybackService : MediaLibraryService() {
             Log.w(TAG, "Reconnect abandoned after $retryAttempt attempts")
             retryAttempt = 0
             releaseReconnectLocks()
-            player.pause()
+            // Somebody still has to get up: the phone's own alarm sound takes over
+            if (AlarmStore.ringing.value) playAlarmTone() else player.pause()
             return
         }
         acquireReconnectLocks()
@@ -379,6 +427,140 @@ class FogwavePlaybackService : MediaLibraryService() {
         try { reconnectWifiLock?.takeIf { it.isHeld }?.release() } catch (_: Exception) {}
     }
 
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // The service is exported for the car and the system, so only our own receiver can ring it
+        if (intent?.action == ACTION_ALARM && AlarmStore.takeRing()) {
+            ringAlarm(intent.getStringExtra(EXTRA_STATION))
+            return START_NOT_STICKY
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
+    /**
+     * Clock radio: the station starts quietly at the alarm volume of the phone and grows louder.
+     * If it has not started in [ALARM_TONE_AFTER_MS], the usual alarm sound rings until it does.
+     */
+    private fun ringAlarm(stationId: String?) {
+        val station = repository.stations.find { it.id == stationId }
+            ?: repository.stations.find { it.id == repository.getLastStationId() }
+            ?: repository.stations.first()
+        Log.d(TAG, "Alarm: ${station.id}")
+        showAlarmNotification(station)
+        // Nobody may be connected to the session yet; without this it would get no notification
+        mediaLibrarySession?.let { if (!isSessionAdded(it)) addSession(it) }
+        val item = station.toMediaItem(this)
+        onNewRequest(item)
+        repository.setLastStationId(station.id)
+        SleepTimer.cancel()
+        player.setAudioAttributes(audioAttributes(C.USAGE_ALARM), false)
+        player.setMediaItem(item)
+        player.prepare()
+        player.play()
+        AlarmStore.setRinging(true)
+        alarmJob = serviceScope.launch {
+            val start = SystemClock.elapsedRealtime()
+            while (true) {
+                val passed = SystemClock.elapsedRealtime() - start
+                alarmVolume = (0.12f + passed / ALARM_FADE_MS.toFloat()).coerceAtMost(1f)
+                applyVolume()
+                if (passed > ALARM_TONE_AFTER_MS && !player.isPlaying) playAlarmTone()
+                if (passed > ALARM_GIVE_UP_MS && !player.isPlaying) player.pause()
+                delay(500)
+            }
+        }
+    }
+
+    /** Back to an ordinary radio; called when the listener pauses it or picks a station. */
+    private fun endAlarm() {
+        if (!AlarmStore.ringing.value) return
+        AlarmStore.setRinging(false)
+        alarmJob?.cancel()
+        stopAlarmTone()
+        alarmVolume = 1f
+        applyVolume()
+        player.setAudioAttributes(audioAttributes(C.USAGE_MEDIA), true)
+    }
+
+    private fun playAlarmTone() {
+        if (alarmTone != null) return
+        val uri = RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        alarmTone = runCatching {
+            RingtoneManager.getRingtone(this, uri)?.apply {
+                audioAttributes = android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isLooping = true
+                play()
+            }
+        }.getOrNull()
+    }
+
+    private fun stopAlarmTone() {
+        runCatching { alarmTone?.stop() }
+        alarmTone = null
+    }
+
+    // A service started for the foreground has to show a notification at once. It takes the number
+    // Media3 uses, so the player's own notification replaces it as soon as the stream starts.
+    private fun showAlarmNotification(station: RadioStation) {
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(ALARM_CHANNEL, getString(R.string.alarm_title), NotificationManager.IMPORTANCE_LOW)
+            )
+        }
+        val notification = NotificationCompat.Builder(this, ALARM_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_fogwave)
+            .setContentTitle(getString(R.string.alarm_title))
+            .setContentText(station.name)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setContentIntent(openAppIntent())
+            .build()
+        runCatching {
+            ServiceCompat.startForeground(
+                this, DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID, notification,
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0
+            )
+        }.onFailure { Log.e(TAG, "Alarm could not start the service", it) }
+    }
+
+    private fun applyVolume() {
+        player.volume = alarmVolume * sleepVolume
+    }
+
+    private fun watchSleepTimer() {
+        serviceScope.launch {
+            SleepTimer.endsAt.collectLatest { end ->
+                sleepVolume = 1f
+                applyVolume()
+                if (end == null) return@collectLatest
+                while (true) {
+                    val left = end - SystemClock.elapsedRealtime()
+                    if (left <= 0) break
+                    sleepVolume = SleepTimer.volumeFor(left)
+                    applyVolume()
+                    delay(if (left > SleepTimer.FADE_MS) left - SleepTimer.FADE_MS else 200L)
+                }
+                player.pause()
+                SleepTimer.cancel()
+            }
+        }
+    }
+
+    private fun audioAttributes(usage: Int): AudioAttributes = AudioAttributes.Builder()
+        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+        .setUsage(usage)
+        .build()
+
+    private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
+        this,
+        0,
+        Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+    )
+
     private fun registerNetworkCallback() {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
         connectivityManager = cm
@@ -427,7 +609,6 @@ class FogwavePlaybackService : MediaLibraryService() {
     override fun onCreate() {
         super.onCreate()
         repository = RadioRepository(applicationContext)
-        stationOrder = repository.stationsSortedByPopularity()
 
         val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         val audioSessionId = audioManager?.generateAudioSessionId()?.takeIf { it != 0 }
@@ -442,13 +623,7 @@ class FogwavePlaybackService : MediaLibraryService() {
                     setAudioSessionId(audioSessionId)
                 }
 
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                        .setUsage(C.USAGE_MEDIA)
-                        .build(),
-                    true
-                )
+                setAudioAttributes(audioAttributes(C.USAGE_MEDIA), true)
                 setHandleAudioBecomingNoisy(true)
 
                 // Keeps CPU and Wi-Fi awake while streaming; without it playback stops with the screen off.
@@ -460,17 +635,14 @@ class FogwavePlaybackService : MediaLibraryService() {
         createAudioEffectsAsync(player.audioSessionId)
 
         registerNetworkCallback()
-
-        // Tapping the media notification brings the app back to the front.
-        val sessionActivity = PendingIntent.getActivity(
-            this,
-            0,
-            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        watchSleepTimer()
+        setMediaNotificationProvider(
+            DefaultMediaNotificationProvider(this).apply { setSmallIcon(R.drawable.ic_stat_fogwave) }
         )
 
         mediaLibrarySession = MediaLibrarySession.Builder(this, StationSwitchingPlayer(player), librarySessionCallback)
-            .setSessionActivity(sessionActivity)
+            // Tapping the media notification brings the app back to the front.
+            .setSessionActivity(openAppIntent())
             .build()
     }
 
@@ -494,7 +666,10 @@ class FogwavePlaybackService : MediaLibraryService() {
         }, "FogwaveEffectsInit").start()
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaLibrarySession
+    // The car and the system reach the player past the page that asks for Alata. An alarm that is
+    // already set still rings: it starts the player itself, and nobody should oversleep.
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
+        mediaLibrarySession?.takeIf { Store.allows(this) || AlarmStore.ringing.value }
 
     // Swiping the app away keeps only real playback alive (a short rebuffer counts): a failed
     // stream, a pending reconnect or a pause stop the service. The Media3 default would also stop
@@ -510,6 +685,9 @@ class FogwavePlaybackService : MediaLibraryService() {
         destroyed = true
         retryJob?.cancel()
         releaseReconnectLocks()
+        stopAlarmTone()
+        AlarmStore.setRinging(false)
+        SleepTimer.cancel()
         serviceScope.cancel()
         networkCallback?.let { cb ->
             try { connectivityManager?.unregisterNetworkCallback(cb) } catch (_: Exception) {}
@@ -526,7 +704,16 @@ class FogwavePlaybackService : MediaLibraryService() {
     }
 
     companion object {
+        const val ACTION_ALARM = "cc.skysparkle.fogwave.ALARM"
+        const val EXTRA_STATION = "station"
+
         private const val ROOT_ID = "fogwave_root"
+        private const val FAVORITES_ID = "fogwave_favorites"
+        private const val STATIONS_ID = "fogwave_stations"
+        private const val ALARM_CHANNEL = "alarm"
+        private const val ALARM_FADE_MS = 40_000L
+        private const val ALARM_TONE_AFTER_MS = 20_000L
+        private const val ALARM_GIVE_UP_MS = 10 * 60_000L
         private const val TAG = "FogwavePlaybackService"
         private const val RECONNECT_LOCK_TIMEOUT_MS = 2 * 60_000L
         private const val LIVE_RESYNC_AFTER_MS = 30_000L

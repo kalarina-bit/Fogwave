@@ -3,7 +3,9 @@ package cc.skysparkle.fogwave.data
 import android.content.Context
 import androidx.core.content.edit
 import androidx.test.core.app.ApplicationProvider
+import cc.skysparkle.fogwave.data.model.City
 import cc.skysparkle.fogwave.data.repository.RadioRepository
+import cc.skysparkle.fogwave.tuner.DialScale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -75,5 +77,15 @@ class RadioRepositoryTest {
       }
       assertEquals("${station.id} cities", station.frequencies.size, station.frequencies.map { it.city }.toSet().size)
     }
+  }
+
+  @Test
+  fun cityIsRememberedAndOrdersTheStations() {
+    assertEquals(City.VILNIUS, RadioRepository(context).cityFlow.value)
+    RadioRepository(context).setCity(City.KAUNAS)
+
+    val repository = RadioRepository(context)
+    assertEquals(City.KAUNAS, repository.cityFlow.value)
+    assertEquals(DialScale.order(repository.stations, City.KAUNAS), repository.stationsAlongDial())
   }
 }

@@ -2,20 +2,18 @@
     <string name="app_name">Fogwave</string>
 
     <string name="about_version">Versija %1$s</string>
-    <string name="about_description">Greitas ir elegantiškas interneto radijo grotuvas su švariu garsu ir darniu geometriniu dizainu.</string>
+    <string name="about_description">Lietuvos ir Latvijos radijas su tikra skale: kiekviena stotis stovi savo dažnyje.</string>
     <string name="about_my_repository">Mano saugykla</string>
     <string name="about_open_in_browser">Atidaryti naršyklėje</string>
     <string name="fogwave_logo_content_desc">Fogwave logotipas</string>
 
     <string name="player_connecting">Jungiamasi…</string>
     <string name="player_stopped">Sustabdyta</string>
-    <string name="now_playing_label">DABAR SKAMBA</string>
     <string name="close_content_desc">Uždaryti</string>
     <string name="equalizer_content_desc">Ekvalaizeris</string>
     <string name="equalizer_title">Ekvalaizeris</string>
     <string name="equalizer_on">ĮJ.</string>
     <string name="equalizer_off">IŠJ.</string>
-    <string name="equalizer_sound_section">Garsas</string>
     <string name="equalizer_custom_preset">Pasirinktinis</string>
     <string name="equalizer_unavailable">Ekvalaizeris šiame įrenginyje nepasiekiamas.</string>
     <string name="equalizer_reset">Atstatyti</string>
@@ -35,7 +33,7 @@
     <string name="info_genre">Žanras</string>
     <string name="info_quality">Kokybė</string>
     <string name="info_fm">FM</string>
-    <string name="info_fm_line">%1$s · %2$s MHz</string>
+    <string name="info_fm_line">%1$s, %2$s MHz</string>
     <string name="info_fm_online_only">Tik internetu</string>
     <string name="info_schedule">Laidos ir programa</string>
     <string name="info_open_website">Atidaryti stoties svetainę</string>
@@ -56,7 +54,7 @@
     <string name="tab_favorites">Mėgstami</string>
     <string name="tab_about">Apie</string>
 
-    <string name="extra_tab_recent">Neseniai klausytos</string>
+    <string name="extra_tab_recent">Neseniai</string>
     <string name="extra_tab_similar">Panašios</string>
     <string name="extra_tab_info">Info</string>
     <string name="stream_unavailable">Srautas laikinai nepasiekiamas</string>
@@ -111,7 +109,6 @@
     <string name="eq_preset_pop">Pop</string>
     <string name="eq_preset_rock">Rokas</string>
 
-    <string name="live_label">TIESIOGIAI</string>
     <string name="search_content_desc">Ieškoti</string>
     <string name="search_hint">Ieškoti stočių</string>
     <string name="search_results_title">Paieškos rezultatai</string>
@@ -135,7 +132,7 @@
     <string name="app_style_device">Fonas</string>
     <string name="app_style_device_hint">Spalvos paimamos iš ekrano fono („Material You“) ir keičiasi kartu su juo.</string>
     <string name="station_fog_title">Rūkas stoties spalva</string>
-    <string name="station_fog_subtitle">Rūkas ir žiedas aplink diską nusidažo grojančios stoties spalva</string>
+    <string name="station_fog_subtitle">Rūkas ir miškas nusidažo grojančios stoties spalva</string>
     <!-- Equalizer value labels; %1$s is the formatted number -->
     <string name="eq_gain_db">%1$s dB</string>
     <string name="eq_freq_hz">%1$s Hz</string>
@@ -151,19 +148,54 @@
     <string name="guide_page_of">%1$d puslapis iš %2$d</string>
     <string name="guide_welcome_title">Sveiki atvykę į Fogwave</string>
     <string name="guide_welcome_text">Lietuvos ir Latvijos radijas vienoje vietoje. Nemokama, atvirojo kodo, be reklamų ir sekimo.</string>
-    <string name="guide_listen_title">Palieskite stotį ir klausykitės</string>
-    <string name="guide_listen_text">Grotuvas atsidaro per visą ekraną. Perbraukite jį žemyn, kad klausytumėtės toliau naršydami. Palieskite širdelę, kad išsaugotumėte stotį mėgstamose, arba ieškokite paieškoje.</string>
-    <string name="guide_info_title">Susipažinkite su stotimis</string>
-    <string name="guide_info_text">Grotuvo skiltyje „Info“ rasite FM dažnius ir nuorodą į stoties laidas ir programą. Ekvalaizeris pritaiko garsą ausinėms ar automobiliui.</string>
+    <string name="guide_listen_title">Pasukite skalę</string>
+    <string name="guide_listen_text">Patraukite raudoną rodyklę: ji sustos ties artimiausia stotimi. Po skale pasirinkite miestą, ir dažniai pasikeis. Galima tiesiog paliesti stotį sąraše.</string>
     <string name="guide_background_title">Muzika neužgęsta</string>
     <string name="guide_background_text">Radiją valdykite iš pranešimo, ausinėmis arba per Android Auto. Jei jis nutyla išjungus ekraną, leiskite Fogwave veikti be baterijos apribojimų.</string>
     <string name="guide_battery_button">Baterijos nustatymai</string>
     <string name="guide_show">Rodyti gidą</string>
     <string name="guide_show_subtitle">Trumpa programėlės apžvalga</string>
     <!-- Asking Google Play users for a rating -->
-    <string name="rate_title">Patinka %1$s?</string>
-    <string name="rate_text">Jei programėlė jums naudinga, įvertinkite ją Google Play. Tai užtruks minutę ir padės kitiems ją atrasti.</string>
-    <string name="rate_now">Įvertinti</string>
-    <string name="rate_later">Vėliau</string>
-    <string name="rate_never">Ne, ačiū</string>
+    <string name="unit_mhz">MHz</string>
+    <string name="tuner_online">internetu</string>
+    <string name="status_on_air">Eteryje</string>
+    <string name="dial_content_desc">Derinimo skalė</string>
+    <string name="knob_content_desc">Derinimo rankenėlė</string>
+    <string name="extra_tab_songs">Dainos</string>
+    <string name="songs_empty">Čia matysite šios stoties dainas ir laiką. Kai kurios stotys dainų pavadinimų nesiunčia.</string>
+    <string name="songs_saved_title">Išsaugotos dainos</string>
+    <string name="song_save">Išsaugoti dainą</string>
+    <string name="song_remove">Pašalinti dainą</string>
+    <string name="song_search">Ieškoti internete</string>
+    <string name="timer_title">Laikmatis ir žadintuvas</string>
+    <string name="sleep_title">Miego laikmatis</string>
+    <string name="sleep_text">Radijas pamažu nutils ir išsijungs pats.</string>
+    <string name="sleep_minutes">%1$d min.</string>
+    <string name="sleep_extend">+%1$d min.</string>
+    <string name="sleep_cancel">Išjungti</string>
+    <string name="alarm_title">Žadintuvas</string>
+    <string name="alarm_text">Pažadins jūsų stotimi. Jei srautas neįsijungs, skambės įprastas telefono signalas.</string>
+    <string name="alarm_change_time">Keisti laiką</string>
+    <string name="alarm_set">Nustatyti</string>
+    <string name="alarm_next">Skambės: %1$s</string>
+    <string name="alarm_once">Skambės vieną kartą. Pasirinkite dienas, kad kartotų.</string>
+    <string name="alarm_repeats">Kartojasi pasirinktomis dienomis.</string>
+    <string name="alarm_permission">„Android“ turi leisti „Fogwave“ skambėti tiksliu laiku, kitaip žadintuvas tylės.</string>
+    <string name="alarm_permission_button">Leisti</string>
+    <string name="alarm_stop">Aš pabudau</string>
+    <string name="alarm_snooze">Dar %1$d minučių</string>
+    <string name="guide_timer_title">Užmikite ir pabuskite</string>
+    <string name="guide_timer_text">Laikrodžio mygtukas viršuje įjungia miego laikmatį ir žadintuvą su jūsų stotimi. Girdėtos dainos lieka grotuve, tad vėliau jas rasite.</string>
+    <string name="songs_clear">Išvalyti istoriją</string>
+    <string name="store_title">Fogwave veikia su Alata</string>
+    <string name="store_missing">Įdiekite programėlių parduotuvę Alata ir atsisiųskite Fogwave iš jos.</string>
+    <string name="store_not_genuine">Šiame įrenginyje esanti Alata nėra oficiali. Atsisiųskite ją iš Alata svetainės.</string>
+    <string name="store_not_from">Ši kopija įdiegta ne per Alata. Pašalinkite ją ir įdiekite Fogwave iš Alata.</string>
+    <string name="store_not_listed">Šiuo metu Fogwave nėra Alata kataloge. Bandykite vėliau.</string>
+    <string name="store_offline">Pirmajam patikrinimui reikia interneto. Prisijunkite ir bandykite dar kartą.</string>
+    <string name="store_get">Atsisiųsti Alata</string>
+    <string name="store_open">Atidaryti Alata</string>
+    <string name="store_retry">Tikrinti dar kartą</string>
+    <string name="store_page">Fogwave puslapis</string>
+    <string name="store_open_page">Atidaryti per Alata</string>
 </resources>

@@ -22,7 +22,15 @@ private fun GeoColors.toColorScheme(): ColorScheme = darkColorScheme(
     onSurface = onSurface,
     surfaceVariant = outlineVariant,
     onSurfaceVariant = onSurfaceVariant,
-    outline = outline
+    outline = outline,
+    outlineVariant = outlineVariant,
+    // Dialogs, menus and pickers take their panels from here
+    surfaceContainerLow = surfaceContainer,
+    surfaceContainer = surfaceContainer,
+    surfaceContainerHigh = surfaceContainerHigh,
+    surfaceContainerHighest = surfaceContainerHigh,
+    tertiaryContainer = primaryContainer,
+    onTertiaryContainer = onPrimaryContainer
 )
 
 /** Always dark; the colours follow the style picked in About (see [AppThemeState]). */
