@@ -22,7 +22,7 @@ Issues and pull requests go to the repository on [GitHub](https://github.com/kal
 ## Ground rules
 
 - No ads, analytics, trackers, crash reporters or accounts.
-- No Google Play Services, Firebase or other proprietary libraries — the app must stay buildable for F-Droid.
+- No Google Play Services, Firebase or other proprietary libraries. The open-source Alata library checks that the app was installed through [Alata](https://alata.skysparkle.cc); debug builds skip it.
 - New dependencies must be open source and justified in the pull request.
 - Be respectful in issues and reviews.
 

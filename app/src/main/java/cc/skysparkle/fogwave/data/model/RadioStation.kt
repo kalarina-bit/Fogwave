@@ -51,6 +51,7 @@ enum class AppTab(@param:StringRes val titleRes: Int) {
 }
 
 enum class ExtraPlayerTab(@param:StringRes val titleRes: Int) {
+    SONGS(R.string.extra_tab_songs),
     RECENT(R.string.extra_tab_recent),
     SIMILAR(R.string.extra_tab_similar),
     INFO(R.string.extra_tab_info)

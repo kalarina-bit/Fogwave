@@ -5,16 +5,19 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -32,25 +35,25 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cc.skysparkle.fogwave.R
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 
 /**
- * Header with the logo on the left, the app name centered and a search action on the right.
+ * Header with the logo and the app name on the left, the timer and the search on the right.
  * While searching, the title turns into a search field.
  */
 @Composable
 fun TopBrandBar(
     modifier: Modifier = Modifier,
-    showLogo: Boolean = true,
+    timerOn: Boolean = false,
+    onOpenTimer: () -> Unit = {},
     showSearch: Boolean = false,
     isSearchOpen: Boolean = false,
     query: String = "",
@@ -68,20 +71,15 @@ fun TopBrandBar(
             .height(48.dp)
             .testTag("top_brand_bar"),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        if (showLogo) {
-            AppIcon(
-                resId = R.drawable.ic_fogwave_logo,
-                contentDescription = stringResource(R.string.fogwave_logo_content_desc),
-                size = 30.dp
-            )
-        } else {
-            // Keeps the title centered where it is on the other tabs
-            Box(modifier = Modifier.size(30.dp))
-        }
+        Image(
+            painterResource(R.drawable.logo_mark),
+            contentDescription = stringResource(R.string.fogwave_logo_content_desc),
+            modifier = Modifier.size(30.dp)
+        )
 
-        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             AnimatedContent(
                 targetState = showSearch && isSearchOpen,
                 transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
@@ -92,17 +90,40 @@ fun TopBrandBar(
                 } else {
                     Text(
                         text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 17.sp,
-                            letterSpacing = 0.sp,
-                            color = colors.deepPurple
-                        ),
+                        style = MaterialTheme.typography.titleLarge.copy(color = colors.deepPurple),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .semantics { heading() },
-                        textAlign = TextAlign.Center
+                            .semantics { heading() }
                     )
+                }
+            }
+        }
+
+        if (!(showSearch && isSearchOpen)) {
+            IconButton(
+                onClick = onOpenTimer,
+                modifier = Modifier
+                    .size(44.dp)
+                    .testTag("timer_open")
+            ) {
+                Box {
+                    AppIcon(
+                        resId = R.drawable.ic_alarm,
+                        contentDescription = stringResource(R.string.timer_title),
+                        tint = colors.onSurface,
+                        size = 23.dp
+                    )
+                    // A small lamp while something is set
+                    if (timerOn) {
+                        Box(
+                            Modifier
+                                .align(Alignment.TopEnd)
+                                .offset(x = 2.dp, y = (-1).dp)
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(colors.needle)
+                        )
+                    }
                 }
             }
         }
@@ -111,7 +132,7 @@ fun TopBrandBar(
             IconButton(
                 onClick = if (isSearchOpen) onCloseSearch else onOpenSearch,
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(44.dp)
                     .testTag("search_toggle")
             ) {
                 AppIcon(
@@ -123,8 +144,6 @@ fun TopBrandBar(
                     size = 22.dp
                 )
             }
-        } else {
-            Box(modifier = Modifier.size(40.dp))
         }
     }
 }
@@ -153,7 +172,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(KeyCorner))
                     .background(colors.surfaceContainerHigh)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,

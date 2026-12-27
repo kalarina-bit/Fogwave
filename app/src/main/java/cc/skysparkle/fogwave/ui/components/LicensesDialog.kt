@@ -37,11 +37,13 @@ private data class LicenseRow(
 )
 
 private const val APACHE = "Apache License 2.0"
+private const val OFL = "SIL Open Font License 1.1"
 private const val AOSP = "The Android Open Source Project"
 private const val BROADCASTER = "\u00A9 broadcaster"
 
 // Versions come from gradle/libs.versions.toml through BuildConfig, so this list cannot go stale.
 private val LIBRARIES = listOf(
+    LicenseRow("Alata SDK", "Skysparkle", "MIT License", "https://github.com/kalarina-bit/alata-android/tree/main/sdk", BuildConfig.ALATA_SDK_VERSION),
     LicenseRow("Jetpack Compose (UI, Foundation, Material 3)", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/compose", "BOM ${BuildConfig.COMPOSE_BOM_VERSION}"),
     LicenseRow("AndroidX Activity Compose", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/activity", BuildConfig.ACTIVITY_VERSION),
     LicenseRow("AndroidX Core KTX", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/core", BuildConfig.CORE_KTX_VERSION),
@@ -54,7 +56,10 @@ private val LIBRARIES = listOf(
 )
 
 private val ASSETS = listOf(
-    LicenseRow("MingCute Icon (interface icons)", "MingCute Design, via IconBuddy", APACHE, "https://iconbuddy.com/mingcute")
+    LicenseRow("MingCute Icon (interface icons)", "MingCute Design", APACHE, "https://github.com/Richard9394/MingCute"),
+    LicenseRow("Jost (numerals and headings)", "The Jost Project Authors", OFL, "https://github.com/indestructible-type/Jost"),
+    LicenseRow("Golos Text (text)", "The Golos Text Project Authors", OFL, "https://github.com/googlefonts/golos-text"),
+    LicenseRow("Receiver, dial and mast in the fog", "Fogwave", "GNU GPL v3.0", "https://github.com/kalarina-bit/Fogwave")
 )
 
 private val STATIONS = listOf(
@@ -81,7 +86,7 @@ fun LicensesDialog(onDismiss: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(24.dp))
+                .clip(PanelShape)
                 .background(LocalGeoColors.current.surfaceContainer)
                 .padding(20.dp)
         ) {
@@ -167,7 +172,7 @@ private fun LicenseGroup(title: String, rows: List<LicenseRow>, context: Context
                     )
                 }
                 AppIcon(
-                    resId = R.drawable.ic_open_in_new,
+                    resId = R.drawable.ic_mc_external,
                     tint = LocalGeoColors.current.onSurfaceVariant,
                     size = 14.dp
                 )

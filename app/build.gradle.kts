@@ -13,8 +13,8 @@ android {
     applicationId = "cc.skysparkle.fogwave"
     minSdk = 24
     targetSdk = 36
-    versionCode = 20
-    versionName = "1.1.0"
+    versionCode = 21
+    versionName = "1.2.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -26,6 +26,7 @@ android {
     buildConfigField("String", "LIFECYCLE_VERSION", "\"${libs.versions.lifecycleRuntimeCompose.get()}\"")
     buildConfigField("String", "MEDIA3_VERSION", "\"${libs.versions.media3.get()}\"")
     buildConfigField("String", "COROUTINES_VERSION", "\"${libs.versions.kotlinxCoroutinesAndroid.get()}\"")
+    buildConfigField("String", "ALATA_SDK_VERSION", "\"${libs.versions.alataSdk.get().removePrefix("v")}\"")
     buildConfigField("String", "KOTLIN_VERSION", "\"${libs.versions.kotlin.get()}\"")
   }
 
@@ -74,6 +75,7 @@ android {
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
 
+  implementation(libs.alata.sdk)
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)

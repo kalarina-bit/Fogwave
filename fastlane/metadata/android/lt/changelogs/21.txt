@@ -1,0 +1,5 @@
+• Svarbu: nuo šios versijos programėlė atsidaro tik įdiegta per Alata parduotuvę (alata.skysparkle.cc). Kitos kopijos nebeveikia
+• Nauja išvaizda: tikras imtuvas, kiekviena stotis savo dažnyje
+• Vilniaus, Kauno, Klaipėdos ir Rygos dažniai
+• Miego laikmatis ir žadintuvas su jūsų stotimi
+• Girdėtas dainas galima išsaugoti

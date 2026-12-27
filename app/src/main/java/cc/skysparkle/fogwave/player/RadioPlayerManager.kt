@@ -119,10 +119,8 @@ class RadioPlayerManager(private val context: Context) {
 
     // Stream metadata replaces the item's own title; the station name itself is not a song.
     private fun streamTitle(p: Player): String? {
-        val title = p.mediaMetadata.title?.toString()?.trim()
-        if (title.isNullOrEmpty()) return null
-        if (title == p.currentMediaItem?.mediaMetadata?.title?.toString()?.trim()) return null
-        return title
+        val station = p.currentMediaItem?.mediaMetadata?.title?.toString()
+        return songTitle(p.mediaMetadata.title?.toString(), station)
     }
 
     private fun errorMessage(error: PlaybackException): String = context.getString(

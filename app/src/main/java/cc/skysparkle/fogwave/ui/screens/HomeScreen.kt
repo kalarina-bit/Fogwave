@@ -2,10 +2,10 @@ package cc.skysparkle.fogwave.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -22,12 +22,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -47,6 +49,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -56,9 +60,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cc.skysparkle.fogwave.R
+import cc.skysparkle.fogwave.alarm.AlarmStore
 import cc.skysparkle.fogwave.data.model.AppTab
+import cc.skysparkle.fogwave.data.model.City
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.player.PlayerState
+import cc.skysparkle.fogwave.player.SleepTimer
+import cc.skysparkle.fogwave.songs.SongLog
 import cc.skysparkle.fogwave.ui.components.AboutPanel
 import cc.skysparkle.fogwave.ui.components.BatteryOptimizationDialog
 import cc.skysparkle.fogwave.ui.components.EqualizerSheet
@@ -70,6 +78,7 @@ import cc.skysparkle.fogwave.ui.components.NowPlayingSheet
 import cc.skysparkle.fogwave.ui.components.SectionHeader
 import cc.skysparkle.fogwave.ui.components.StationRow
 import cc.skysparkle.fogwave.ui.components.TopBrandBar
+import cc.skysparkle.fogwave.ui.components.TunerPanel
 import cc.skysparkle.fogwave.ui.components.accentOr
 import cc.skysparkle.fogwave.ui.components.rememberStationArt
 import cc.skysparkle.fogwave.ui.components.stationDescription
@@ -103,8 +112,17 @@ fun HomeScreen(
         query = ""
     }
 
+    val context = LocalContext.current
+    val city by viewModel.city.collectAsStateWithLifecycle()
+    var isTimerOpen by rememberSaveable { mutableStateOf(false) }
+    val songs by SongLog.songs.collectAsStateWithLifecycle()
+    val alarm by AlarmStore.alarm.collectAsStateWithLifecycle()
+    val ringing by AlarmStore.ringing.collectAsStateWithLifecycle()
+    val sleepEndsAt by SleepTimer.endsAt.collectAsStateWithLifecycle()
+
     BackHandler(enabled = uiState.isEqualizerPopOpen) { viewModel.closeEqualizerPop() }
-    BackHandler(enabled = uiState.isNowPlayingOpen && !uiState.isEqualizerPopOpen) { viewModel.closeNowPlaying() }
+    BackHandler(enabled = isTimerOpen && !uiState.isEqualizerPopOpen) { isTimerOpen = false }
+    BackHandler(enabled = uiState.isNowPlayingOpen && !uiState.isEqualizerPopOpen && !isTimerOpen) { viewModel.closeNowPlaying() }
     BackHandler(enabled = isSearchOpen && !uiState.isNowPlayingOpen) { closeSearch() }
     BackHandler(
         enabled = uiState.selectedTab != AppTab.RADIO && !uiState.isNowPlayingOpen && !isSearchOpen
@@ -135,14 +153,16 @@ fun HomeScreen(
             .background(LocalGeoColors.current.background)
     ) {
         HomeBackdrop(
+            mastAside = true,
             tint = accent,
+            onAir = isPlaying,
             // Covered by the open player; no need to keep animating fog nobody sees.
             animate = !uiState.isNowPlayingOpen,
             visibility = {
                 if (uiState.selectedTab != AppTab.RADIO) {
-                    0.55f
+                    0.45f
                 } else if (radioListState.firstVisibleItemIndex > 0) {
-                    0.3f
+                    0.25f
                 } else {
                     1f - radioListState.firstVisibleItemScrollOffset / with(density) { 420.dp.toPx() } * 0.7f
                 }
@@ -151,8 +171,8 @@ fun HomeScreen(
 
         Column(modifier = Modifier.fillMaxSize()) {
             TopBrandBar(
-                // The About tab already shows the logo in its header card
-                showLogo = uiState.selectedTab != AppTab.ABOUT,
+                timerOn = alarm.enabled || sleepEndsAt != null,
+                onOpenTimer = { isTimerOpen = true },
                 showSearch = uiState.selectedTab == AppTab.RADIO,
                 isSearchOpen = isSearchOpen,
                 query = query,
@@ -182,6 +202,11 @@ fun HomeScreen(
                             currentStation = uiState.currentStation,
                             isPlaying = isPlaying,
                             query = query.trim(),
+                            isSearching = isSearchOpen,
+                            playerState = uiState.playerState,
+                            city = city,
+                            onTune = { viewModel.selectStation(it) },
+                            onCity = { viewModel.setCity(it) },
                             onSelectStation = { viewModel.onStationClick(it) },
                             bottomContentPadding = scrollBottomPadding
                         )
@@ -190,6 +215,10 @@ fun HomeScreen(
                             favorites = favoriteStations,
                             currentStation = uiState.currentStation,
                             isPlaying = isPlaying,
+                            city = city,
+                            savedSongs = songs.saved,
+                            stationName = { id -> uiState.stations.find { it.id == id }?.name },
+                            onRemoveSong = { SongLog.toggleSaved(context, it) },
                             onSelectStation = { viewModel.onStationClick(it) },
                             onBrowseStations = { viewModel.setSelectedTab(AppTab.RADIO) },
                             bottomContentPadding = scrollBottomPadding,
@@ -209,6 +238,38 @@ fun HomeScreen(
             }
         }
 
+        // Side by side on a phone turned on its side, where every line of height counts
+        val isFlat = LocalConfiguration.current.let { it.screenHeightDp < 480 && it.screenWidthDp > it.screenHeightDp }
+        val mini: @Composable (Modifier) -> Unit = { modifier ->
+            AnimatedVisibility(
+                visible = !uiState.isMiniPlayerHidden,
+                modifier = modifier,
+                enter = fadeIn() + slideInVertically(initialOffsetY = { it }),
+                exit = ExitTransition.None
+            ) {
+                MiniPlayer(
+                    station = uiState.currentStation,
+                    playerState = uiState.playerState,
+                    trackTitle = uiState.nowPlayingTitle,
+                    onTogglePlay = { viewModel.togglePlay() },
+                    onOpenNowPlaying = { viewModel.openNowPlaying() },
+                    onHide = { viewModel.hideMiniPlayer() }
+                )
+            }
+        }
+        val tabs: @Composable (Modifier) -> Unit = { modifier ->
+            NavigationTabs(
+                selectedTab = uiState.selectedTab,
+                favoritesCount = uiState.unseenFavoritesCount,
+                onTabSelected = {
+                    closeSearch()
+                    viewModel.setSelectedTab(it)
+                },
+                modifier = modifier
+                    .widthIn(max = 560.dp)
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
+            )
+        }
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -233,31 +294,15 @@ fun HomeScreen(
                 // even when the mini player is swiped away.
                 .navigationBarsPadding()
         ) {
-            AnimatedVisibility(
-                visible = !uiState.isMiniPlayerHidden,
-                enter = fadeIn() + slideInVertically(initialOffsetY = { it }),
-                exit = ExitTransition.None
-            ) {
-                MiniPlayer(
-                    station = uiState.currentStation,
-                    playerState = uiState.playerState,
-                    trackTitle = uiState.nowPlayingTitle,
-                    onTogglePlay = { viewModel.togglePlay() },
-                    onNext = { viewModel.nextStation() },
-                    onOpenNowPlaying = { viewModel.openNowPlaying() },
-                    onHide = { viewModel.hideMiniPlayer() }
-                )
+            if (isFlat) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    mini(Modifier.weight(1f))
+                    tabs(Modifier.weight(1f))
+                }
+            } else {
+                mini(Modifier)
+                tabs(Modifier.align(Alignment.CenterHorizontally))
             }
-
-            NavigationTabs(
-                selectedTab = uiState.selectedTab,
-                favoritesCount = uiState.unseenFavoritesCount,
-                onTabSelected = {
-                    closeSearch()
-                    viewModel.setSelectedTab(it)
-                },
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
-            )
         }
 
         AnimatedVisibility(
@@ -277,6 +322,11 @@ fun HomeScreen(
                 onNext = { viewModel.nextStation() },
                 onClose = { viewModel.closeNowPlaying() },
                 onOpenEqualizer = { viewModel.toggleEqualizerPop() },
+                onOpenTimer = { isTimerOpen = true },
+                timerOn = alarm.enabled || sleepEndsAt != null,
+                city = city,
+                songs = songs,
+                onToggleSong = { SongLog.toggleSaved(context, it) },
                 audioEffects = uiState.audioEffects,
                 activeExtraTab = uiState.activeExtraTab,
                 onSelectExtraTab = { viewModel.setActiveExtraTab(it) },
@@ -291,6 +341,33 @@ fun HomeScreen(
                         animationSpec = tween(220, easing = FastOutLinearInEasing)
                     ) { it }
                 )
+            )
+        }
+
+        AnimatedVisibility(
+            visible = isTimerOpen,
+            enter = fadeIn(tween(200)) + slideInVertically(
+                animationSpec = spring(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
+            ) { it / 3 },
+            exit = fadeOut(tween(180)) + slideOutVertically(
+                animationSpec = tween(200, easing = FastOutLinearInEasing)
+            ) { it / 3 }
+        ) {
+            TimerScreen(
+                stations = uiState.stations,
+                currentStation = uiState.currentStation,
+                onClose = { isTimerOpen = false }
+            )
+        }
+
+        if (ringing) {
+            AlarmDialog(
+                station = uiState.currentStation,
+                onStop = { viewModel.pause() },
+                onSnooze = {
+                    AlarmStore.snooze(context)
+                    viewModel.pause()
+                }
             )
         }
 
@@ -317,7 +394,7 @@ fun HomeScreen(
     }
 }
 
-/** Station list, filtered by the search query. */
+/** The tuner and the station list under it, filtered by the search query. */
 @Composable
 private fun RadioTab(
     listState: LazyListState,
@@ -325,6 +402,11 @@ private fun RadioTab(
     currentStation: RadioStation?,
     isPlaying: Boolean,
     query: String,
+    isSearching: Boolean,
+    playerState: PlayerState,
+    city: City,
+    onTune: (RadioStation) -> Unit,
+    onCity: (City) -> Unit,
     onSelectStation: (RadioStation) -> Unit,
     bottomContentPadding: Dp
 ) {
@@ -339,9 +421,23 @@ private fun RadioTab(
 
     LazyColumn(
         state = listState,
-        contentPadding = PaddingValues(top = 12.dp, bottom = bottomContentPadding),
+        contentPadding = PaddingValues(top = 4.dp, bottom = bottomContentPadding),
         modifier = Modifier.fillMaxSize()
     ) {
+        if (!isSearching) {
+            item(key = "tuner") {
+                TunerPanel(
+                    stations = stations,
+                    current = currentStation,
+                    playerState = playerState,
+                    city = city,
+                    onTune = onTune,
+                    onCity = onCity,
+                    modifier = Modifier.padding(bottom = 22.dp)
+                )
+            }
+        }
+
         item(key = "header") {
             SectionHeader(
                 title = stringResource(
@@ -373,9 +469,10 @@ private fun RadioTab(
                 station = station,
                 isCurrent = isCur,
                 isPlaying = isCur && isPlaying,
+                city = city,
                 onClick = { onSelectStation(station) },
                 modifier = Modifier
-                    .padding(horizontal = 10.dp, vertical = 1.dp)
+                    .padding(horizontal = 6.dp, vertical = 1.dp)
                     .animateItem()
             )
         }

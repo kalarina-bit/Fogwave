@@ -22,10 +22,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -38,16 +35,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import cc.skysparkle.fogwave.R
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.player.PlayerState
@@ -63,7 +62,6 @@ fun MiniPlayer(
     playerState: PlayerState,
     trackTitle: String?,
     onTogglePlay: () -> Unit,
-    onNext: () -> Unit,
     onOpenNowPlaying: () -> Unit,
     onHide: () -> Unit,
     modifier: Modifier = Modifier
@@ -106,10 +104,10 @@ fun MiniPlayer(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(12.dp, RoundedCornerShape(28.dp))
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(colors.surfaceContainerHigh)
-                    .border(1.dp, colors.outlineVariant, RoundedCornerShape(28.dp))
+                    .shadow(10.dp, PanelShape)
+                    .clip(PanelShape)
+                    .background(Brush.verticalGradient(listOf(lerp(colors.surfaceContainerHigh, Color.White, 0.05f), colors.surfaceContainer)))
+                    .border(1.dp, colors.outlineVariant, PanelShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = ripple(bounded = true)
@@ -149,39 +147,26 @@ fun MiniPlayer(
                             }
                         }
                     )
-                    .padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)
+                    .padding(start = 9.dp, end = 9.dp, top = 9.dp, bottom = 9.dp)
                     .testTag("mini_player"),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                StationDisc(
-                    station = station,
-                    isPlaying = isPlaying,
-                    ringWidth = 2.dp,
-                    ringGap = 3.dp,
-                    glow = false,
-                    modifier = Modifier.size(56.dp)
-                )
+                StationThumb(station = station, size = 50.dp)
 
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(1.dp)
                 ) {
-                    LiveLabel(active = isPlaying)
                     Text(
                         text = station.name,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 15.sp,
-                            color = colors.deepPurple
-                        ),
+                        style = MaterialTheme.typography.titleMedium.copy(color = colors.deepPurple),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = subText,
                         style = MaterialTheme.typography.bodySmall.copy(
-                            fontSize = 12.sp,
                             color = if (isError) colors.redFavorite else colors.onSurfaceVariant
                         ),
                         maxLines = 1,
@@ -189,44 +174,32 @@ fun MiniPlayer(
                     )
                 }
 
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .shadow(6.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(colors.accentLavender)
-                        .clickable(role = Role.Button) { onTogglePlay() }
-                        .testTag("mini_play_btn"),
-                    contentAlignment = Alignment.Center
+                MagicEye(state = playerState, size = 34.dp)
+
+                RadioKey(
+                    onClick = onTogglePlay,
+                    lit = true,
+                    minHeight = 50.dp,
+                    horizontalPadding = 14.dp,
+                    modifier = Modifier.testTag("mini_play_btn")
                 ) {
                     if (isConnecting) {
+                        val connecting = stringResource(R.string.player_connecting)
                         CircularProgressIndicator(
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier
+                                .size(22.dp)
+                                .semantics { contentDescription = connecting },
                             color = colors.onAccentLavender,
                             strokeWidth = 2.dp
                         )
                     } else {
                         AppIcon(
                             resId = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play,
-                            contentDescription = if (isPlaying) stringResource(R.string.pause_content_desc) else stringResource(R.string.play_content_desc),
+                            contentDescription = stringResource(if (isPlaying) R.string.pause_content_desc else R.string.play_content_desc),
                             tint = colors.onAccentLavender,
-                            size = 22.dp
+                            size = 24.dp
                         )
                     }
-                }
-
-                IconButton(
-                    onClick = onNext,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .testTag("mini_next_btn")
-                ) {
-                    AppIcon(
-                        resId = R.drawable.ic_skip_next,
-                        contentDescription = stringResource(R.string.next_station_content_desc),
-                        tint = colors.onSurfaceVariant,
-                        size = 22.dp
-                    )
                 }
             }
         }

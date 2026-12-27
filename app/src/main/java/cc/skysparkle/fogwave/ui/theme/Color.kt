@@ -27,33 +27,39 @@ data class GeoColors(
     val onAccentLavender: Color,
     val deepPurple: Color,
     val liveRed: Color,
-    val redFavorite: Color
+    val redFavorite: Color,
+    /** The tuning needle and the lamps on the mast. */
+    val needle: Color,
+    /** Phosphor of the tuning eye: green while a station is on air. */
+    val eye: Color
 )
 
-// Graphite surfaces with a white accent, like the black and white logo.
+// Graphite lacquer of the receiver, lit by the milk glass of its dial.
 val DarkGeoColors = GeoColors(
-    background = Color(0xFF0A0A0B),
-    onBackground = Color(0xFFEDEDF0),
-    surface = Color(0xFF0A0A0B),
-    onSurface = Color(0xFFEDEDF0),
-    surfaceContainer = Color(0xFF161618),
-    surfaceContainerHigh = Color(0xFF1E1E21),
-    onSurfaceVariant = Color(0xFFA0A0A8),
-    outline = Color(0xFF5E5E66),
-    outlineVariant = Color(0xFF28282C),
-    primary = Color(0xFFFFFFFF),
-    onPrimary = Color(0xFF0A0A0B),
-    primaryContainer = Color(0xFF2A2A2E),
-    onPrimaryContainer = Color(0xFFF2F2F4),
-    secondary = Color(0xFFC8C8CE),
-    onSecondary = Color(0xFF141416),
-    secondaryContainer = Color(0xFF2A2A2E),
-    onSecondaryContainer = Color(0xFFF2F2F4),
-    accentLavender = Color(0xFFFFFFFF),
-    onAccentLavender = Color(0xFF0A0A0B),
-    deepPurple = Color(0xFFF7F7F8),
-    liveRed = Color(0xFFFF4D5E),
-    redFavorite = Color(0xFFFF6B81)
+    background = Color(0xFF111313),
+    onBackground = Color(0xFFEDEEE9),
+    surface = Color(0xFF111313),
+    onSurface = Color(0xFFEDEEE9),
+    surfaceContainer = Color(0xFF1B1E1E),
+    surfaceContainerHigh = Color(0xFF262A2A),
+    onSurfaceVariant = Color(0xFFA7ACA8),
+    outline = Color(0xFF6A716E),
+    outlineVariant = Color(0xFF303535),
+    primary = Color(0xFFF4EAD4),
+    onPrimary = Color(0xFF1C1A15),
+    primaryContainer = Color(0xFF303433),
+    onPrimaryContainer = Color(0xFFF4EFE3),
+    secondary = Color(0xFFCFCDC2),
+    onSecondary = Color(0xFF1C1A15),
+    secondaryContainer = Color(0xFF303433),
+    onSecondaryContainer = Color(0xFFF4EFE3),
+    accentLavender = Color(0xFFF4EAD4),
+    onAccentLavender = Color(0xFF1C1A15),
+    deepPurple = Color(0xFFF8F6EF),
+    liveRed = Color(0xFFFF5038),
+    redFavorite = Color(0xFFFF6A54),
+    needle = Color(0xFFF0412A),
+    eye = Color(0xFF7DF2AC)
 )
 
 val LocalGeoColors = staticCompositionLocalOf { DarkGeoColors }

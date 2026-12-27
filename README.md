@@ -11,27 +11,35 @@
 
 <p align="center">
   <a href="https://github.com/kalarina-bit/Fogwave/releases/latest"><img src="assets/badges/release.svg" alt="Latest release"></a>
-  <a href="https://f-droid.org/packages/cc.skysparkle.fogwave/"><img src="assets/badges/fdroid.svg" alt="F-Droid version"></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: GPL-3.0"></a>
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=cc.skysparkle.fogwave"><img src="assets/badge_google_play.png" height="52" alt="Get it on Google Play"></a>
-  <a href="https://f-droid.org/packages/cc.skysparkle.fogwave/"><img src="assets/badge_fdroid.png" height="52" alt="Get it on F-Droid"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kalarina-bit/Fogwave"><img src="assets/badge_obtainium.png" height="52" alt="Get it on Obtainium"></a>
-  <a href="https://github.com/kalarina-bit/Fogwave/releases/latest"><img src="assets/badge_github.png" height="52" alt="Get it on GitHub"></a>
-  <a href="https://alata.skysparkle.cc/g/fogwave-lithuanian-radio"><img src="assets/badge_alata.png" height="52" alt="Get it on Alata"></a>
+  <a href="https://alata.skysparkle.cc/g/fogwave-lithuanian-radio"><img src="assets/badge_alata.png" height="60" alt="Get it on Alata"></a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/1-lithuanian-radio-left.png" width="160" alt="Lithuanian radio, live"><img src="assets/screenshots/2-lithuanian-radio-right.png" width="160" alt="Station list">
-  <img src="assets/screenshots/3-favorites.png" width="160" alt="Save your favorites">
-  <img src="assets/screenshots/4-listen-live.png" width="160" alt="Listen live">
+  <img src="assets/screenshots/1-receiver.png" width="190" alt="Fogwave, a receiver in the fog">
+  <img src="assets/screenshots/2-tuning-dial.png" width="190" alt="Tuning dial with the stations of Vilnius">
+  <img src="assets/screenshots/3-player.png" width="190" alt="Player with the songs you heard">
+  <img src="assets/screenshots/4-timer-and-alarm.png" width="190" alt="Sleep timer and alarm clock">
 </p>
+
+## Install
+
+Since version 1.2.0 the app opens only when it was installed through the [Alata](https://alata.skysparkle.cc) store:
+
+1. Install Alata from [alata.skysparkle.cc](https://alata.skysparkle.cc).
+2. Open [Fogwave in Alata](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio) and install it.
+
+A copy from F-Droid, Google Play, GitHub or a sideloaded APK shows a page that asks you to install the app from Alata. The app asks Alata on the same phone; the first check needs the internet. Debug builds skip the check.
 
 ## Features
 
 - **14 stations from Lithuania and Latvia** — ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas, Latvijas Radio 1 & 2 and more.
+- **Tuning dial** — every station stands at its own FM frequency in Vilnius, Kaunas, Klaipėda or Riga; drag the needle to tune.
+- **Sleep timer** with a fade-out and an **alarm clock** that wakes you with your station.
+- **Songs you heard** — keep the ones you like and find them later.
 - **Background playback** — lock screen, notification, headphone and Bluetooth controls, plus Android Auto.
 - **Auto-reconnect** when the stream drops or the network comes back.
 - **Equalizer** — presets, loudness boost and dynamics processing.
@@ -61,7 +69,7 @@ JDK 17+ and Android SDK 37:
 ./gradlew assembleDebug
 ```
 
-Release builds are signed only when `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` are set; otherwise they are unsigned, as F-Droid expects. Never commit keystores.
+Release builds are signed only when `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` are set; otherwise they are unsigned. Never commit keystores.
 
 <details>
 <summary>Releasing</summary>

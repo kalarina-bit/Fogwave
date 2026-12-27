@@ -2,20 +2,18 @@
     <string name="app_name">Fogwave</string>
 
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">A fast, elegant internet radio player with clean sound and a balanced geometric design.</string>
+    <string name="about_description">Lithuanian and Latvian radio with a real tuning dial: every station stands at its own frequency.</string>
     <string name="about_my_repository">My Repository</string>
     <string name="about_open_in_browser">Open in browser</string>
     <string name="fogwave_logo_content_desc">Fogwave logo</string>
 
     <string name="player_connecting">Connecting…</string>
     <string name="player_stopped">Stopped</string>
-    <string name="now_playing_label">NOW PLAYING</string>
     <string name="close_content_desc">Close</string>
     <string name="equalizer_content_desc">Equalizer</string>
     <string name="equalizer_title">Equalizer</string>
     <string name="equalizer_on">ON</string>
     <string name="equalizer_off">OFF</string>
-    <string name="equalizer_sound_section">Sound</string>
     <string name="equalizer_custom_preset">Custom</string>
     <string name="equalizer_unavailable">Equalizer isn\'t available on this device.</string>
     <string name="equalizer_reset">Reset</string>
@@ -39,7 +37,7 @@
     <string name="info_genre">Genre</string>
     <string name="info_quality">Quality</string>
     <string name="info_fm">FM</string>
-    <string name="info_fm_line">%1$s · %2$s MHz</string>
+    <string name="info_fm_line">%1$s, %2$s MHz</string>
     <string name="info_fm_online_only">Online only</string>
     <string name="info_schedule">Shows &amp; schedule</string>
     <string name="info_open_website">Open the station\'s website</string>
@@ -60,7 +58,7 @@
     <string name="tab_favorites">Favorites</string>
     <string name="tab_about">About</string>
 
-    <string name="extra_tab_recent">Recently Played</string>
+    <string name="extra_tab_recent">Recent</string>
     <string name="extra_tab_similar">Similar</string>
     <string name="extra_tab_info">Info</string>
     <string name="stream_unavailable">Stream temporarily unavailable</string>
@@ -111,7 +109,6 @@
     <string name="eq_preset_pop">Pop</string>
     <string name="eq_preset_rock">Rock</string>
 
-    <string name="live_label">LIVE</string>
     <string name="search_content_desc">Search</string>
     <string name="search_hint">Search stations</string>
     <string name="search_results_title">Search results</string>
@@ -134,7 +131,7 @@
     <string name="app_style_device">Device</string>
     <string name="app_style_device_hint">Colors are taken from your wallpaper (Material You) and change with it.</string>
     <string name="station_fog_title">Fog in station color</string>
-    <string name="station_fog_subtitle">The fog and the ring around the disc take the color of the playing station</string>
+    <string name="station_fog_subtitle">The fog and the forest take the color of the playing station</string>
     <!-- Equalizer value labels; %1$s is the formatted number -->
     <string name="eq_gain_db">%1$s dB</string>
     <string name="eq_freq_hz">%1$s Hz</string>
@@ -150,19 +147,54 @@
     <string name="guide_page_of">Page %1$d of %2$d</string>
     <string name="guide_welcome_title">Welcome to Fogwave</string>
     <string name="guide_welcome_text">Lithuanian and Latvian radio in one place. Free, open source, with no ads and no tracking.</string>
-    <string name="guide_listen_title">Tap a station to listen</string>
-    <string name="guide_listen_text">The player opens full screen. Swipe it down to keep listening while you browse. Tap the heart to save a station to Favorites, or use search to find one fast.</string>
-    <string name="guide_info_title">Get to know each station</string>
-    <string name="guide_info_text">The Info tab in the player shows FM frequencies and a link to the station\'s shows and schedule. The equalizer tunes the sound for your headphones or car.</string>
+    <string name="guide_listen_title">Turn the dial</string>
+    <string name="guide_listen_text">Drag the red needle: it stops at the nearest station. Under the dial you choose your city, and the frequencies change with it. A tap in the list works too.</string>
     <string name="guide_background_title">Keep the music playing</string>
     <string name="guide_background_text">Control the radio from the notification, your headphones or Android Auto. If it stops when the screen is off, let Fogwave run without battery restrictions.</string>
     <string name="guide_battery_button">Battery settings</string>
     <string name="guide_show">Show the guide</string>
     <string name="guide_show_subtitle">A quick tour of the app</string>
     <!-- Asking Google Play users for a rating -->
-    <string name="rate_title">Enjoying %1$s?</string>
-    <string name="rate_text">If the app is useful to you, please rate it on Google Play. It takes a minute and helps other people find it.</string>
-    <string name="rate_now">Rate</string>
-    <string name="rate_later">Later</string>
-    <string name="rate_never">No thanks</string>
+    <string name="unit_mhz">MHz</string>
+    <string name="tuner_online">online</string>
+    <string name="status_on_air">On air</string>
+    <string name="dial_content_desc">Tuning dial</string>
+    <string name="knob_content_desc">Tuning knob</string>
+    <string name="extra_tab_songs">Songs</string>
+    <string name="songs_empty">Songs of this station will be listed here with the time. Some stations do not send song names.</string>
+    <string name="songs_saved_title">Saved songs</string>
+    <string name="song_save">Save the song</string>
+    <string name="song_remove">Remove the song</string>
+    <string name="song_search">Search on the web</string>
+    <string name="timer_title">Timer and alarm</string>
+    <string name="sleep_title">Sleep timer</string>
+    <string name="sleep_text">The radio fades out and stops by itself.</string>
+    <string name="sleep_minutes">%1$d min</string>
+    <string name="sleep_extend">+%1$d min</string>
+    <string name="sleep_cancel">Turn off</string>
+    <string name="alarm_title">Alarm clock</string>
+    <string name="alarm_text">Wakes you with your station. If the stream does not start, the phone\'s alarm sound rings.</string>
+    <string name="alarm_change_time">Change the time</string>
+    <string name="alarm_set">Set</string>
+    <string name="alarm_next">Rings %1$s</string>
+    <string name="alarm_once">Rings once. Pick days to repeat it.</string>
+    <string name="alarm_repeats">Repeats on the chosen days.</string>
+    <string name="alarm_permission">Android has to allow Fogwave to ring at an exact time, or the alarm stays silent.</string>
+    <string name="alarm_permission_button">Allow</string>
+    <string name="alarm_stop">I\'m awake</string>
+    <string name="alarm_snooze">%1$d more minutes</string>
+    <string name="guide_timer_title">Fall asleep, wake up</string>
+    <string name="guide_timer_text">The clock at the top sets the sleep timer and an alarm that wakes you with your station. Songs you hear are kept in the player, so you can find them later.</string>
+    <string name="songs_clear">Clear the history</string>
+    <string name="store_title">Fogwave works with Alata</string>
+    <string name="store_missing">Install the Alata app store, then get Fogwave from it.</string>
+    <string name="store_not_genuine">The Alata on this device is not the official one. Get it from the Alata site.</string>
+    <string name="store_not_from">This copy was not installed through Alata. Remove it and install Fogwave from Alata.</string>
+    <string name="store_not_listed">Alata does not have Fogwave in its catalogue right now. Try again later.</string>
+    <string name="store_offline">The first check needs the internet. Connect and try again.</string>
+    <string name="store_get">Get Alata</string>
+    <string name="store_open">Open Alata</string>
+    <string name="store_retry">Check again</string>
+    <string name="store_page">Fogwave page</string>
+    <string name="store_open_page">Open in Alata</string>
 </resources>

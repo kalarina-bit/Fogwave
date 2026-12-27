@@ -116,4 +116,13 @@ class PlaybackPolicyTest {
     )
     assertEquals(PlayerState.Error("failed"), state)
   }
+
+  @Test
+  fun onlyRealSongsCountAsSongs() {
+    assertEquals("Antis - Zombiai", songTitle(" Antis - Zombiai ", "ZIP FM"))
+    assertEquals("Zombiai", songTitle("- Zombiai", "ZIP FM"))
+    listOf(null, "", " - ", "ZIP FM", "zip fm", "12:30", "https://zipfm.lt").forEach {
+      assertEquals("«$it»", null, songTitle(it, "ZIP FM"))
+    }
+  }
 }

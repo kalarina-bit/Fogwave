@@ -2,20 +2,18 @@
     <string name="app_name">Fogwave</string>
 
     <string name="about_version">Версия %1$s</string>
-    <string name="about_description">Быстрый и элегантный плеер интернет-радио с чистым звуком и гармоничным геометрическим дизайном.</string>
+    <string name="about_description">Радио Литвы и Латвии с настоящей шкалой: каждая станция стоит на своей частоте.</string>
     <string name="about_my_repository">Мой репозиторий</string>
     <string name="about_open_in_browser">Открыть в браузере</string>
     <string name="fogwave_logo_content_desc">Логотип Fogwave</string>
 
     <string name="player_connecting">Подключение…</string>
     <string name="player_stopped">Остановлено</string>
-    <string name="now_playing_label">СЕЙЧАС ИГРАЕТ</string>
     <string name="close_content_desc">Закрыть</string>
     <string name="equalizer_content_desc">Эквалайзер</string>
     <string name="equalizer_title">Эквалайзер</string>
     <string name="equalizer_on">ВКЛ</string>
     <string name="equalizer_off">ВЫКЛ</string>
-    <string name="equalizer_sound_section">Звук</string>
     <string name="equalizer_custom_preset">Пользовательский</string>
     <string name="equalizer_unavailable">Эквалайзер недоступен на этом устройстве.</string>
     <string name="equalizer_reset">Сбросить</string>
@@ -35,7 +33,7 @@
     <string name="info_genre">Жанр</string>
     <string name="info_quality">Качество</string>
     <string name="info_fm">FM</string>
-    <string name="info_fm_line">%1$s · %2$s МГц</string>
+    <string name="info_fm_line">%1$s, %2$s МГц</string>
     <string name="info_fm_online_only">Только онлайн</string>
     <string name="info_schedule">Передачи и расписание</string>
     <string name="info_open_website">Открыть сайт станции</string>
@@ -111,7 +109,6 @@
     <string name="eq_preset_pop">Поп</string>
     <string name="eq_preset_rock">Рок</string>
 
-    <string name="live_label">В ЭФИРЕ</string>
     <string name="search_content_desc">Поиск</string>
     <string name="search_hint">Поиск станций</string>
     <string name="search_results_title">Результаты поиска</string>
@@ -135,7 +132,7 @@
     <string name="app_style_device">Обои</string>
     <string name="app_style_device_hint">Цвета берутся из обоев (Material You) и меняются вместе с ними.</string>
     <string name="station_fog_title">Туман в цвете станции</string>
-    <string name="station_fog_subtitle">Туман и кольцо вокруг диска окрашиваются в цвет играющей станции</string>
+    <string name="station_fog_subtitle">Туман и лес окрашиваются в цвет играющей станции</string>
     <!-- Equalizer value labels; %1$s is the formatted number -->
     <string name="eq_gain_db">%1$s дБ</string>
     <string name="eq_freq_hz">%1$s Гц</string>
@@ -151,19 +148,54 @@
     <string name="guide_page_of">Страница %1$d из %2$d</string>
     <string name="guide_welcome_title">Добро пожаловать в Fogwave</string>
     <string name="guide_welcome_text">Литовское и латвийское радио в одном месте. Бесплатно, с открытым кодом, без рекламы и слежки.</string>
-    <string name="guide_listen_title">Нажмите на станцию, чтобы слушать</string>
-    <string name="guide_listen_text">Плеер откроется на весь экран. Смахните его вниз, чтобы слушать дальше и листать станции. Сердечко сохраняет станцию в избранное, а поиск помогает быстро найти нужную.</string>
-    <string name="guide_info_title">Узнайте больше о станциях</string>
-    <string name="guide_info_text">Во вкладке «Инфо» в плеере есть FM-частоты и ссылка на передачи и расписание станции. Эквалайзер подстроит звук под наушники или машину.</string>
+    <string name="guide_listen_title">Покрутите настройку</string>
+    <string name="guide_listen_text">Потяните красную стрелку: она остановится на ближайшей станции. Под шкалой выберите город, и частоты сменятся. Можно и просто нажать станцию в списке.</string>
     <string name="guide_background_title">Музыка не прерывается</string>
     <string name="guide_background_text">Управляйте радио из уведомления, наушниками или через Android Auto. Если оно замолкает при выключенном экране, разрешите Fogwave работать без ограничений батареи.</string>
     <string name="guide_battery_button">Настройки батареи</string>
     <string name="guide_show">Показать гид</string>
     <string name="guide_show_subtitle">Короткий обзор приложения</string>
     <!-- Asking Google Play users for a rating -->
-    <string name="rate_title">Нравится %1$s?</string>
-    <string name="rate_text">Если приложение вам полезно, оцените его в Google Play. Это займёт минуту и поможет другим людям его найти.</string>
-    <string name="rate_now">Оценить</string>
-    <string name="rate_later">Позже</string>
-    <string name="rate_never">Нет, спасибо</string>
+    <string name="unit_mhz">МГц</string>
+    <string name="tuner_online">онлайн</string>
+    <string name="status_on_air">В эфире</string>
+    <string name="dial_content_desc">Шкала настройки</string>
+    <string name="knob_content_desc">Ручка настройки</string>
+    <string name="extra_tab_songs">Песни</string>
+    <string name="songs_empty">Здесь появятся песни этой станции со временем. Некоторые станции не передают названия.</string>
+    <string name="songs_saved_title">Сохранённые песни</string>
+    <string name="song_save">Сохранить песню</string>
+    <string name="song_remove">Убрать песню</string>
+    <string name="song_search">Найти в интернете</string>
+    <string name="timer_title">Таймер и будильник</string>
+    <string name="sleep_title">Таймер сна</string>
+    <string name="sleep_text">Радио постепенно затихнет и выключится само.</string>
+    <string name="sleep_minutes">%1$d мин</string>
+    <string name="sleep_extend">+%1$d мин</string>
+    <string name="sleep_cancel">Выключить</string>
+    <string name="alarm_title">Будильник</string>
+    <string name="alarm_text">Разбудит вашей станцией. Если поток не запустится, зазвонит обычный сигнал телефона.</string>
+    <string name="alarm_change_time">Изменить время</string>
+    <string name="alarm_set">Поставить</string>
+    <string name="alarm_next">Прозвенит: %1$s</string>
+    <string name="alarm_once">Прозвенит один раз. Выберите дни, чтобы повторять.</string>
+    <string name="alarm_repeats">Повторяется в выбранные дни.</string>
+    <string name="alarm_permission">Android должен разрешить Fogwave звонить в точное время, иначе будильник не сработает.</string>
+    <string name="alarm_permission_button">Разрешить</string>
+    <string name="alarm_stop">Я проснулся</string>
+    <string name="alarm_snooze">Ещё %1$d минут</string>
+    <string name="guide_timer_title">Засыпайте и просыпайтесь</string>
+    <string name="guide_timer_text">Кнопка с часами сверху включает таймер сна и будильник с вашей станцией. Услышанные песни остаются в проигрывателе, их легко найти потом.</string>
+    <string name="songs_clear">Очистить историю</string>
+    <string name="store_title">Fogwave работает с&#160;Alata</string>
+    <string name="store_missing">Установите магазин Alata и скачайте Fogwave через него.</string>
+    <string name="store_not_genuine">Alata на этом устройстве неофициальная. Скачайте её с сайта Alata.</string>
+    <string name="store_not_from">Эта копия установлена не через Alata. Удалите её и установите Fogwave из Alata.</string>
+    <string name="store_not_listed">Сейчас Fogwave нет в каталоге Alata. Попробуйте позже.</string>
+    <string name="store_offline">Для первой проверки нужен интернет. Подключитесь и повторите.</string>
+    <string name="store_get">Скачать Alata</string>
+    <string name="store_open">Открыть Alata</string>
+    <string name="store_retry">Проверить снова</string>
+    <string name="store_page">Страница Fogwave</string>
+    <string name="store_open_page">Открыть в Alata</string>
 </resources>

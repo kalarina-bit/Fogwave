@@ -7,6 +7,7 @@ import cc.skysparkle.fogwave.data.model.City
 import cc.skysparkle.fogwave.data.model.FmFrequency
 import cc.skysparkle.fogwave.data.model.Genre
 import cc.skysparkle.fogwave.data.model.RadioStation
+import cc.skysparkle.fogwave.tuner.DialScale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -230,6 +231,25 @@ class RadioRepository(context: Context) {
 
     private val _recentsFlow = MutableStateFlow<List<String>>(loadRecents())
     val recentsFlow: StateFlow<List<String>> = _recentsFlow.asStateFlow()
+
+    /** Whose FM frequencies the dial shows. */
+    private val _cityFlow = MutableStateFlow(loadCity())
+    val cityFlow: StateFlow<City> = _cityFlow.asStateFlow()
+
+    private fun loadCity(): City {
+        val saved = prefs.getString("city", null)
+        return City.entries.firstOrNull { it.name == saved } ?: City.VILNIUS
+    }
+
+    fun setCity(city: City) {
+        _cityFlow.value = city
+        prefs.edit { putString("city", city.name) }
+    }
+
+    /** Stations in the order of the dial. Read afresh: the service and the screens keep their own repository. */
+    fun stationsAlongDial(): List<RadioStation> = DialScale.order(stations, loadCity())
+
+    fun favoriteStations(): List<RadioStation> = loadFavorites().let { ids -> stations.filter { it.id in ids } }
 
     private val _seenFavoritesFlow = MutableStateFlow(loadSeenFavorites())
     val seenFavoritesFlow: StateFlow<Set<String>> = _seenFavoritesFlow.asStateFlow()

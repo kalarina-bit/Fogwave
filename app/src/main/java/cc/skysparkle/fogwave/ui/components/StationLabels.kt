@@ -20,7 +20,7 @@ fun stationDescription(station: RadioStation): String = stringResource(station.d
 fun stationGenres(station: RadioStation): String =
     station.genres.map { stringResource(it.labelRes) }.joinToString(", ")
 
-/** FM frequencies one per line («Vilnius · 100.1 MHz»), or «Online only» for internet stations. */
+/** FM frequencies one per line («Vilnius, 100.1 MHz»), or «Online only» for internet stations. */
 @Composable
 @ReadOnlyComposable
 fun stationFrequencies(station: RadioStation): String {
@@ -30,6 +30,9 @@ fun stationFrequencies(station: RadioStation): String {
         stringResource(R.string.info_fm_line, stringResource(f.city.labelRes), String.format(Locale.getDefault(), "%.1f", f.mhz))
     }.joinToString("\n")
 }
+
+/** «100.1» in English, «100,1» in Lithuanian and Russian. */
+fun formatMhz(mhz: Double): String = String.format(Locale.getDefault(), "%.1f", mhz)
 
 /** Website address without the scheme and «www.», for display: «zipfm.lt». */
 fun displayHost(url: String): String = url.substringAfter("://").removePrefix("www.").trimEnd('/')

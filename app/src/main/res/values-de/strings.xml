@@ -2,20 +2,18 @@
     <string name="app_name">Fogwave</string>
 
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">Ein schneller, eleganter Internetradio-Player mit klarem Klang und ausgewogenem geometrischem Design.</string>
+    <string name="about_description">Radio aus Litauen und Lettland mit echter Skala: Jeder Sender steht auf seiner Frequenz.</string>
     <string name="about_my_repository">Mein Repository</string>
     <string name="about_open_in_browser">Im Browser öffnen</string>
     <string name="fogwave_logo_content_desc">Fogwave-Logo</string>
 
     <string name="player_connecting">Verbindung wird hergestellt…</string>
     <string name="player_stopped">Gestoppt</string>
-    <string name="now_playing_label">LÄUFT GERADE</string>
     <string name="close_content_desc">Schließen</string>
     <string name="equalizer_content_desc">Equalizer</string>
     <string name="equalizer_title">Equalizer</string>
     <string name="equalizer_on">AN</string>
     <string name="equalizer_off">AUS</string>
-    <string name="equalizer_sound_section">Klang</string>
     <string name="equalizer_custom_preset">Benutzerdefiniert</string>
     <string name="equalizer_unavailable">Equalizer ist auf diesem Gerät nicht verfügbar.</string>
     <string name="equalizer_reset">Zurücksetzen</string>
@@ -35,7 +33,7 @@
     <string name="info_genre">Genre</string>
     <string name="info_quality">Qualität</string>
     <string name="info_fm">UKW</string>
-    <string name="info_fm_line">%1$s · %2$s MHz</string>
+    <string name="info_fm_line">%1$s, %2$s MHz</string>
     <string name="info_fm_online_only">Nur online</string>
     <string name="info_schedule">Sendungen &amp; Programm</string>
     <string name="info_open_website">Website des Senders öffnen</string>
@@ -56,7 +54,7 @@
     <string name="tab_favorites">Favoriten</string>
     <string name="tab_about">Info</string>
 
-    <string name="extra_tab_recent">Zuletzt gehört</string>
+    <string name="extra_tab_recent">Zuletzt</string>
     <string name="extra_tab_similar">Ähnlich</string>
     <string name="extra_tab_info">Info</string>
     <string name="stream_unavailable">Stream vorübergehend nicht verfügbar</string>
@@ -111,7 +109,6 @@
     <string name="eq_preset_pop">Pop</string>
     <string name="eq_preset_rock">Rock</string>
 
-    <string name="live_label">LIVE</string>
     <string name="search_content_desc">Suchen</string>
     <string name="search_hint">Sender suchen</string>
     <string name="search_results_title">Suchergebnisse</string>
@@ -133,7 +130,7 @@
     <string name="app_style_device">Gerät</string>
     <string name="app_style_device_hint">Die Farben kommen aus deinem Hintergrundbild (Material You) und ändern sich mit ihm.</string>
     <string name="station_fog_title">Nebel in Senderfarbe</string>
-    <string name="station_fog_subtitle">Der Nebel und der Ring um das Cover nehmen die Farbe des laufenden Senders an</string>
+    <string name="station_fog_subtitle">Nebel und Wald nehmen die Farbe des laufenden Senders an</string>
     <!-- Equalizer value labels; %1$s is the formatted number -->
     <string name="eq_gain_db">%1$s dB</string>
     <string name="eq_freq_hz">%1$s Hz</string>
@@ -149,19 +146,54 @@
     <string name="guide_page_of">Seite %1$d von %2$d</string>
     <string name="guide_welcome_title">Willkommen bei Fogwave</string>
     <string name="guide_welcome_text">Litauisches und lettisches Radio an einem Ort. Kostenlos, quelloffen, ohne Werbung und ohne Tracking.</string>
-    <string name="guide_listen_title">Sender antippen und hören</string>
-    <string name="guide_listen_text">Der Player öffnet sich im Vollbild. Wische ihn nach unten, um beim Stöbern weiterzuhören. Mit dem Herz landet ein Sender in den Favoriten, mit der Suche findest du ihn schnell.</string>
-    <string name="guide_info_title">Lerne die Sender kennen</string>
-    <string name="guide_info_text">Der Info-Tab im Player zeigt UKW-Frequenzen und einen Link zu Sendungen und Programm des Senders. Der Equalizer passt den Klang an Kopfhörer oder Auto an.</string>
+    <string name="guide_listen_title">Dreh am Sender</string>
+    <string name="guide_listen_text">Zieh die rote Nadel: Sie hält beim nächsten Sender. Unter der Skala wählst du deine Stadt und damit die Frequenzen. Ein Tipp in der Liste geht auch.</string>
     <string name="guide_background_title">Die Musik läuft weiter</string>
     <string name="guide_background_text">Steuere das Radio über die Benachrichtigung, deine Kopfhörer oder Android Auto. Bricht es bei ausgeschaltetem Bildschirm ab, erlaube Fogwave, ohne Akku-Einschränkungen zu laufen.</string>
     <string name="guide_battery_button">Akku-Einstellungen</string>
     <string name="guide_show">Anleitung anzeigen</string>
     <string name="guide_show_subtitle">Ein kurzer Rundgang durch die App</string>
     <!-- Asking Google Play users for a rating -->
-    <string name="rate_title">Gefällt dir %1$s?</string>
-    <string name="rate_text">Wenn dir die App gefällt, bewerte sie bitte bei Google Play. Das dauert nur eine Minute und hilft anderen, sie zu finden.</string>
-    <string name="rate_now">Bewerten</string>
-    <string name="rate_later">Später</string>
-    <string name="rate_never">Nein danke</string>
+    <string name="unit_mhz">MHz</string>
+    <string name="tuner_online">online</string>
+    <string name="status_on_air">Auf Sendung</string>
+    <string name="dial_content_desc">Skala</string>
+    <string name="knob_content_desc">Drehknopf</string>
+    <string name="extra_tab_songs">Titel</string>
+    <string name="songs_empty">Hier stehen die Titel dieses Senders mit Uhrzeit. Manche Sender übermitteln keine Titel.</string>
+    <string name="songs_saved_title">Gemerkte Titel</string>
+    <string name="song_save">Titel merken</string>
+    <string name="song_remove">Titel entfernen</string>
+    <string name="song_search">Im Web suchen</string>
+    <string name="timer_title">Timer und Wecker</string>
+    <string name="sleep_title">Einschlaftimer</string>
+    <string name="sleep_text">Das Radio wird leiser und schaltet sich aus.</string>
+    <string name="sleep_minutes">%1$d Min.</string>
+    <string name="sleep_extend">+%1$d Min.</string>
+    <string name="sleep_cancel">Ausschalten</string>
+    <string name="alarm_title">Wecker</string>
+    <string name="alarm_text">Weckt dich mit deinem Sender. Startet der Stream nicht, klingelt der Weckton des Telefons.</string>
+    <string name="alarm_change_time">Uhrzeit ändern</string>
+    <string name="alarm_set">Stellen</string>
+    <string name="alarm_next">Klingelt: %1$s</string>
+    <string name="alarm_once">Klingelt einmal. Wähle Tage zum Wiederholen.</string>
+    <string name="alarm_repeats">Wiederholt sich an den gewählten Tagen.</string>
+    <string name="alarm_permission">Android muss Fogwave erlauben, zur genauen Zeit zu klingeln, sonst bleibt der Wecker stumm.</string>
+    <string name="alarm_permission_button">Erlauben</string>
+    <string name="alarm_stop">Ich bin wach</string>
+    <string name="alarm_snooze">Noch %1$d Minuten</string>
+    <string name="guide_timer_title">Einschlafen, aufwachen</string>
+    <string name="guide_timer_text">Die Uhr oben stellt den Einschlaftimer und den Wecker mit deinem Sender. Gehörte Titel bleiben im Player, damit du sie später findest.</string>
+    <string name="songs_clear">Verlauf löschen</string>
+    <string name="store_title">Fogwave läuft mit Alata</string>
+    <string name="store_missing">Installiere den App-Store Alata und hole dir Fogwave von dort.</string>
+    <string name="store_not_genuine">Das Alata auf diesem Gerät ist nicht das offizielle. Lade es von der Alata-Website.</string>
+    <string name="store_not_from">Diese Kopie wurde nicht über Alata installiert. Entferne sie und installiere Fogwave aus Alata.</string>
+    <string name="store_not_listed">Fogwave ist gerade nicht im Katalog von Alata. Versuche es später noch einmal.</string>
+    <string name="store_offline">Die erste Prüfung braucht Internet. Verbinde dich und versuche es noch einmal.</string>
+    <string name="store_get">Alata holen</string>
+    <string name="store_open">Alata öffnen</string>
+    <string name="store_retry">Erneut prüfen</string>
+    <string name="store_page">Seite von Fogwave</string>
+    <string name="store_open_page">In Alata öffnen</string>
 </resources>

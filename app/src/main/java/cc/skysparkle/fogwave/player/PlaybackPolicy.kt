@@ -29,6 +29,14 @@ internal fun maxRetryAttemptsFor(error: PlaybackException): Int {
     return if (permanent) MAX_PERMANENT_ERROR_RETRY_ATTEMPTS else MAX_RETRY_ATTEMPTS
 }
 
+/** The song in what a station announces, or null for its own name, dashes and links. */
+internal fun songTitle(announced: String?, stationName: String?): String? {
+    val title = announced?.trim()?.trim('-', '–', '|')?.trim().orEmpty()
+    return title.takeIf { t ->
+        t.length > 3 && t.any(Char::isLetter) && !t.contains("://") && !t.equals(stationName?.trim(), ignoreCase = true)
+    }
+}
+
 /** What the UI shows for the session's player; [errorMessage] turns a playback error into text. */
 internal fun deriveState(p: Player, errorMessage: (PlaybackException) -> String): PlayerState {
     p.playerError?.let { return PlayerState.Error(errorMessage(it)) }
