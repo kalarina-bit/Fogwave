@@ -25,11 +25,6 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
-        <!-- The app runs the check of the Alata library itself (Store.kt) and shows its own page -->
-        <meta-data
-            android:name="cc.skysparkle.alata.auto"
-            android:value="false" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"

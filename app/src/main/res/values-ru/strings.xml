@@ -156,6 +156,11 @@
     <string name="guide_show">Показать гид</string>
     <string name="guide_show_subtitle">Короткий обзор приложения</string>
     <!-- Asking Google Play users for a rating -->
+    <string name="rate_title">Нравится %1$s?</string>
+    <string name="rate_text">Если приложение вам полезно, оцените его в Google Play. Это займёт минуту и поможет другим людям его найти.</string>
+    <string name="rate_now">Оценить</string>
+    <string name="rate_later">Позже</string>
+    <string name="rate_never">Нет, спасибо</string>
     <string name="unit_mhz">МГц</string>
     <string name="tuner_online">онлайн</string>
     <string name="status_on_air">В эфире</string>
@@ -187,15 +192,4 @@
     <string name="guide_timer_title">Засыпайте и просыпайтесь</string>
     <string name="guide_timer_text">Кнопка с часами сверху включает таймер сна и будильник с вашей станцией. Услышанные песни остаются в проигрывателе, их легко найти потом.</string>
     <string name="songs_clear">Очистить историю</string>
-    <string name="store_title">Fogwave работает с&#160;Alata</string>
-    <string name="store_missing">Установите магазин Alata и скачайте Fogwave через него.</string>
-    <string name="store_not_genuine">Alata на этом устройстве неофициальная. Скачайте её с сайта Alata.</string>
-    <string name="store_not_from">Эта копия установлена не через Alata. Удалите её и установите Fogwave из Alata.</string>
-    <string name="store_not_listed">Сейчас Fogwave нет в каталоге Alata. Попробуйте позже.</string>
-    <string name="store_offline">Для первой проверки нужен интернет. Подключитесь и повторите.</string>
-    <string name="store_get">Скачать Alata</string>
-    <string name="store_open">Открыть Alata</string>
-    <string name="store_retry">Проверить снова</string>
-    <string name="store_page">Страница Fogwave</string>
-    <string name="store_open_page">Открыть в Alata</string>
 </resources>

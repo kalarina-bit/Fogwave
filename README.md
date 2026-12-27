@@ -28,9 +28,7 @@
 
 ## Install
 
-Install [Alata](https://alata.skysparkle.cc), then open [Fogwave](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio) in it.
-
-Since version 1.2.0, copies from F-Droid, GitHub or a sideloaded APK open only a page that leads to Alata. The Google Play version will work without Alata.
+Get Fogwave from [Alata](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio), [F-Droid](https://f-droid.org/packages/cc.skysparkle.fogwave) or [GitHub releases](https://github.com/kalarina-bit/Fogwave/releases/latest).
 
 ## Features
 

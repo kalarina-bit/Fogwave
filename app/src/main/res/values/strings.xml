@@ -155,6 +155,11 @@
     <string name="guide_show">Show the guide</string>
     <string name="guide_show_subtitle">A quick tour of the app</string>
     <!-- Asking Google Play users for a rating -->
+    <string name="rate_title">Enjoying %1$s?</string>
+    <string name="rate_text">If the app is useful to you, please rate it on Google Play. It takes a minute and helps other people find it.</string>
+    <string name="rate_now">Rate</string>
+    <string name="rate_later">Later</string>
+    <string name="rate_never">No thanks</string>
     <string name="unit_mhz">MHz</string>
     <string name="tuner_online">online</string>
     <string name="status_on_air">On air</string>
@@ -186,15 +191,4 @@
     <string name="guide_timer_title">Fall asleep, wake up</string>
     <string name="guide_timer_text">The clock at the top sets the sleep timer and an alarm that wakes you with your station. Songs you hear are kept in the player, so you can find them later.</string>
     <string name="songs_clear">Clear the history</string>
-    <string name="store_title">Fogwave works with Alata</string>
-    <string name="store_missing">Install the Alata app store, then get Fogwave from it.</string>
-    <string name="store_not_genuine">The Alata on this device is not the official one. Get it from the Alata site.</string>
-    <string name="store_not_from">This copy was not installed through Alata. Remove it and install Fogwave from Alata.</string>
-    <string name="store_not_listed">Alata does not have Fogwave in its catalogue right now. Try again later.</string>
-    <string name="store_offline">The first check needs the internet. Connect and try again.</string>
-    <string name="store_get">Get Alata</string>
-    <string name="store_open">Open Alata</string>
-    <string name="store_retry">Check again</string>
-    <string name="store_page">Fogwave page</string>
-    <string name="store_open_page">Open in Alata</string>
 </resources>

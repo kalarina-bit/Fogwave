@@ -26,7 +26,6 @@ android {
     buildConfigField("String", "LIFECYCLE_VERSION", "\"${libs.versions.lifecycleRuntimeCompose.get()}\"")
     buildConfigField("String", "MEDIA3_VERSION", "\"${libs.versions.media3.get()}\"")
     buildConfigField("String", "COROUTINES_VERSION", "\"${libs.versions.kotlinxCoroutinesAndroid.get()}\"")
-    buildConfigField("String", "ALATA_SDK_VERSION", "\"${libs.versions.alataSdk.get().removePrefix("v")}\"")
     buildConfigField("String", "KOTLIN_VERSION", "\"${libs.versions.kotlin.get()}\"")
   }
 
@@ -75,7 +74,6 @@ android {
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
 
-  implementation(libs.alata.sdk)
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)

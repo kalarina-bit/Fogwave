@@ -42,7 +42,6 @@ import androidx.media3.session.MediaSession
 import cc.skysparkle.fogwave.BuildConfig
 import cc.skysparkle.fogwave.MainActivity
 import cc.skysparkle.fogwave.R
-import cc.skysparkle.fogwave.Store
 import cc.skysparkle.fogwave.alarm.AlarmStore
 import cc.skysparkle.fogwave.data.model.RadioStation
 import cc.skysparkle.fogwave.data.repository.RadioRepository
@@ -666,10 +665,7 @@ class FogwavePlaybackService : MediaLibraryService() {
         }, "FogwaveEffectsInit").start()
     }
 
-    // The car and the system reach the player past the page that asks for Alata. An alarm that is
-    // already set still rings: it starts the player itself, and nobody should oversleep.
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
-        mediaLibrarySession?.takeIf { Store.allows(this) || AlarmStore.ringing.value }
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaLibrarySession
 
     // Swiping the app away keeps only real playback alive (a short rebuffer counts): a failed
     // stream, a pending reconnect or a pause stop the service. The Media3 default would also stop

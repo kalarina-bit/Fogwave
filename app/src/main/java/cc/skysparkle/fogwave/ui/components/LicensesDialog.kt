@@ -43,7 +43,6 @@ private const val BROADCASTER = "\u00A9 broadcaster"
 
 // Versions come from gradle/libs.versions.toml through BuildConfig, so this list cannot go stale.
 private val LIBRARIES = listOf(
-    LicenseRow("Alata SDK", "Skysparkle", "MIT License", "https://github.com/kalarina-bit/alata-android/tree/main/sdk", BuildConfig.ALATA_SDK_VERSION),
     LicenseRow("Jetpack Compose (UI, Foundation, Material 3)", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/compose", "BOM ${BuildConfig.COMPOSE_BOM_VERSION}"),
     LicenseRow("AndroidX Activity Compose", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/activity", BuildConfig.ACTIVITY_VERSION),
     LicenseRow("AndroidX Core KTX", AOSP, APACHE, "https://developer.android.com/jetpack/androidx/releases/core", BuildConfig.CORE_KTX_VERSION),

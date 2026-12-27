@@ -1,7 +1,5 @@
 <p>Mėgstamiausios Lietuvos radijo stotys visada su jumis – be nereikalingų dalykų. Su Fogwave lengva įsijungti radiją, klausytis fone ir mėgautis švariu klausymu be reklamų, be paskyros ir be sekimo.</p>
 
-<p>Fogwave veikia tik įdiegta per programėlių parduotuvę Alata: https://alata.skysparkle.cc/g/fogwave-lithuanian-radio. Iš kito šaltinio gauta kopija paprašys įdiegti programėlę iš Alata.</p>
-
 <ul>
 <li>Klausykitės 14 Lietuvos ir Latvijos stočių, tarp jų ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas ir Latvijas Radio.</li>
 <li>Sukite tikrą skalę: kiekviena stotis stovi savo dažnyje Vilniuje, Kaune, Klaipėdoje ar Rygoje.</li>

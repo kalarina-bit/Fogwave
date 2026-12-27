@@ -1,7 +1,5 @@
 <p>Fogwave is a Lithuanian radio app for listening to live stations from Lithuania and Latvia in one tap. Pick a station and press play: there are no ads in the app, no account and no tracking.</p>
 
-<p>Fogwave works only when it is installed through the Alata app store: https://alata.skysparkle.cc/g/fogwave-lithuanian-radio. A copy from any other source asks you to install it from Alata.</p>
-
 <p><b>Lithuanian and Latvian radio stations</b></p>
 <ul>
 <li>Lithuania: ZIP FM, M-1, M-1 Plius, Power Hit Radio, Power Hit Radio Gold, Lietus, Rock FM, Relax FM, Gold FM, RC, LRT Radijas and Žinių radijas.</li>

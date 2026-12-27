@@ -1,5 +1,6 @@
-• Svarbu: nuo šios versijos programėlė atsidaro tik įdiegta per Alata parduotuvę (alata.skysparkle.cc). Kitos kopijos nebeveikia
-• Nauja išvaizda: tikras imtuvas, kiekviena stotis savo dažnyje
-• Vilniaus, Kauno, Klaipėdos ir Rygos dažniai
-• Miego laikmatis ir žadintuvas su jūsų stotimi
-• Girdėtas dainas galima išsaugoti
+• Nauja išvaizda: tikras imtuvas su apšviesta skale. Kiekviena stotis stovi savo dažnyje, tiesiog traukite rodyklę
+• Vilnius, Kaunas, Klaipėda ar Ryga: jūsų miesto dažniai
+• Miego laikmatis su švelniu nutilimu
+• Žadintuvas su jūsų stotimi
+• Girdėtas dainas galima išsaugoti ir rasti vėliau
+• Mėgstamos stotys piktogramos meniu ir atskirame „Android Auto“ sąraše

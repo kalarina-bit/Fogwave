@@ -156,6 +156,11 @@
     <string name="guide_show">Rodyti gidą</string>
     <string name="guide_show_subtitle">Trumpa programėlės apžvalga</string>
     <!-- Asking Google Play users for a rating -->
+    <string name="rate_title">Patinka %1$s?</string>
+    <string name="rate_text">Jei programėlė jums naudinga, įvertinkite ją Google Play. Tai užtruks minutę ir padės kitiems ją atrasti.</string>
+    <string name="rate_now">Įvertinti</string>
+    <string name="rate_later">Vėliau</string>
+    <string name="rate_never">Ne, ačiū</string>
     <string name="unit_mhz">MHz</string>
     <string name="tuner_online">internetu</string>
     <string name="status_on_air">Eteryje</string>
@@ -187,15 +192,4 @@
     <string name="guide_timer_title">Užmikite ir pabuskite</string>
     <string name="guide_timer_text">Laikrodžio mygtukas viršuje įjungia miego laikmatį ir žadintuvą su jūsų stotimi. Girdėtos dainos lieka grotuve, tad vėliau jas rasite.</string>
     <string name="songs_clear">Išvalyti istoriją</string>
-    <string name="store_title">Fogwave veikia su Alata</string>
-    <string name="store_missing">Įdiekite programėlių parduotuvę Alata ir atsisiųskite Fogwave iš jos.</string>
-    <string name="store_not_genuine">Šiame įrenginyje esanti Alata nėra oficiali. Atsisiųskite ją iš Alata svetainės.</string>
-    <string name="store_not_from">Ši kopija įdiegta ne per Alata. Pašalinkite ją ir įdiekite Fogwave iš Alata.</string>
-    <string name="store_not_listed">Šiuo metu Fogwave nėra Alata kataloge. Bandykite vėliau.</string>
-    <string name="store_offline">Pirmajam patikrinimui reikia interneto. Prisijunkite ir bandykite dar kartą.</string>
-    <string name="store_get">Atsisiųsti Alata</string>
-    <string name="store_open">Atidaryti Alata</string>
-    <string name="store_retry">Tikrinti dar kartą</string>
-    <string name="store_page">Fogwave puslapis</string>
-    <string name="store_open_page">Atidaryti per Alata</string>
 </resources>

@@ -1,5 +1,6 @@
-• Wichtig: Ab dieser Version öffnet sich die App nur, wenn sie über den Store Alata (alata.skysparkle.cc) installiert wurde. Andere Kopien funktionieren nicht mehr
-• Neues Design: ein echtes Radio, jeder Sender auf seiner Frequenz
-• Frequenzen von Vilnius, Kaunas, Klaipėda und Riga
-• Einschlaftimer und Wecker mit deinem Sender
+• Neues Design: ein echtes Radio mit beleuchteter Skala. Jeder Sender steht auf seiner Frequenz, zieh einfach die Nadel
+• Vilnius, Kaunas, Klaipėda oder Riga: Frequenzen deiner Stadt
+• Einschlaftimer mit sanftem Ausblenden
+• Wecker mit deinem Sender
 • Gehörte Titel merken und wiederfinden
+• Favoriten im Menü des App-Symbols und als Liste in Android Auto

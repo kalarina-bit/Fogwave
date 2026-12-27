@@ -1,7 +1,5 @@
 <p>Nimm Litauens beliebteste Radiosender mit – ganz ohne Ballast. Mit Fogwave schaltest du einfach ein, hörst im Hintergrund und genießt ein aufgeräumtes, werbefreies Erlebnis ohne Konto und ohne Tracking.</p>
 
-<p>Fogwave läuft nur, wenn es über den App-Store Alata installiert wurde: https://alata.skysparkle.cc/g/fogwave-lithuanian-radio. Eine Kopie aus einer anderen Quelle bittet dich, die App aus Alata zu installieren.</p>
-
 <ul>
 <li>Höre 14 Sender aus Litauen und Lettland, darunter ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas und Latvijas Radio.</li>
 <li>Dreh an einer echten Skala: Jeder Sender steht auf seiner Frequenz in Vilnius, Kaunas, Klaipėda oder Riga.</li>
