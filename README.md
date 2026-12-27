@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kalarina-bit/Fogwave/releases/latest"><img src="assets/badges/release.svg" alt="Latest release"></a>
-  <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: GPL-3.0"></a>
+  <a href="https://alata.skysparkle.cc/g/fogwave-lithuanian-radio"><img src="https://alata.skysparkle.cc/badge/fogwave-lithuanian-radio.svg?type=version" alt="Version on Alata"></a>
+  <a href="https://alata.skysparkle.cc/g/fogwave-lithuanian-radio"><img src="https://alata.skysparkle.cc/badge/fogwave-lithuanian-radio.svg?type=downloads" alt="Downloads on Alata"></a>
+  <a href="https://alata.skysparkle.cc/g/fogwave-lithuanian-radio"><img src="https://alata.skysparkle.cc/badge/fogwave-lithuanian-radio.svg?type=rating" alt="Rating on Alata"></a>
 </p>
 
 <p align="center">
@@ -19,20 +20,17 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/1-receiver.png" width="190" alt="Fogwave, a receiver in the fog">
-  <img src="assets/screenshots/2-tuning-dial.png" width="190" alt="Tuning dial with the stations of Vilnius">
-  <img src="assets/screenshots/3-player.png" width="190" alt="Player with the songs you heard">
-  <img src="assets/screenshots/4-timer-and-alarm.png" width="190" alt="Sleep timer and alarm clock">
+  <img src="assets/screenshots/1-receiver.png" width="160" alt="Fogwave, a receiver in the fog">
+  <img src="assets/screenshots/2-tuning-dial.png" width="160" alt="Tuning dial with the stations of Vilnius">
+  <img src="assets/screenshots/3-player.png" width="160" alt="Player with the songs you heard">
+  <img src="assets/screenshots/4-timer-and-alarm.png" width="160" alt="Sleep timer and alarm clock">
 </p>
 
 ## Install
 
-Since version 1.2.0 the app opens only when it was installed through the [Alata](https://alata.skysparkle.cc) store:
+Install [Alata](https://alata.skysparkle.cc), then open [Fogwave](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio) in it.
 
-1. Install Alata from [alata.skysparkle.cc](https://alata.skysparkle.cc).
-2. Open [Fogwave in Alata](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio) and install it.
-
-A copy from F-Droid, Google Play, GitHub or a sideloaded APK shows a page that asks you to install the app from Alata. The app asks Alata on the same phone; the first check needs the internet. Debug builds skip the check.
+Since version 1.2.0, copies from F-Droid, GitHub or a sideloaded APK open only a page that leads to Alata. The Google Play version will work without Alata.
 
 ## Features
 
@@ -46,20 +44,6 @@ A copy from F-Droid, Google Play, GitHub or a sideloaded APK shows a page that a
 - **Favorites, recently played and similar stations**, matched by genre.
 - **Search, dark colour styles and six languages** (EN, RU, DE, JA, LT, ZH).
 - **Private by design** — no ads, no tracking, no accounts.
-
-## Verify the APK
-
-Every official APK is signed with the same key:
-
-```sh
-apksigner verify --print-certs Fogwave-v<version>.apk
-```
-
-```
-1A:85:AF:5A:08:23:DE:D1:76:7C:07:55:41:FA:15:87:7F:6E:3B:99:9E:5E:52:CF:2B:C8:03:55:F6:63:12:7F
-```
-
-On Android, use [AppVerifier](https://github.com/soupslurpr/AppVerifier) with app ID `cc.skysparkle.fogwave`.
 
 ## Build
 
@@ -77,6 +61,23 @@ Release builds are signed only when `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIA
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. Add `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`.
 3. Tag the commit as `v<versionName>`.
+
+</details>
+
+<details>
+<summary>Verify the APK</summary>
+
+Every official APK is signed with the same key:
+
+```sh
+apksigner verify --print-certs Fogwave-v<version>.apk
+```
+
+```
+1A:85:AF:5A:08:23:DE:D1:76:7C:07:55:41:FA:15:87:7F:6E:3B:99:9E:5E:52:CF:2B:C8:03:55:F6:63:12:7F
+```
+
+On Android, use [AppVerifier](https://github.com/soupslurpr/AppVerifier) with app ID `cc.skysparkle.fogwave`.
 
 </details>
 
