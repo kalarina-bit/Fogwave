@@ -29,32 +29,44 @@ object DialScale {
         City.entries.filter { city -> stations.any { it.mhzIn(city) != null } }
 
     /**
-     * Prints names under the scale without overlaps: neighbours on the band go to different lines.
-     * Takes the wished centres (sorted) and the widths, returns the left edge and the line of each.
+     * Prints names under the scale without overlaps. Names go in the given [order] and each takes the free place
+     * nearest to its frequency; one that would have to move further than [reach] is left out (null), only its dot
+     * stays on the scale. [tuned] is always printed, in place of the names under it, and moves nobody else.
+     * Takes the wished centres and the widths.
      */
-    fun layout(centers: List<Float>, widths: List<Float>, total: Float, rows: Int, gap: Float): List<Slot> {
-        val lefts = FloatArray(centers.size) { (centers[it] - widths[it] / 2f).coerceIn(0f, (total - widths[it]).coerceAtLeast(0f)) }
-        val lines = List(rows) { mutableListOf<Int>() }
-        val ends = FloatArray(rows) { Float.NEGATIVE_INFINITY }
-        var last = -1
-        centers.indices.forEach { i ->
-            // The line after the previous one first, so close stations step down like stairs
-            val order = (1..rows).map { (last + it).mod(rows) }
-            val row = order.firstOrNull { ends[it] + gap <= lefts[i] } ?: order.minBy { ends[it] }
-            lefts[i] = maxOf(lefts[i], ends[row] + gap)
-            ends[row] = lefts[i] + widths[i]
-            lines[row] += i
-            last = row
+    fun layout(
+        centers: List<Float>, widths: List<Float>, order: List<Int>, tuned: Int?,
+        total: Float, rows: Int, gap: Float, reach: Float
+    ): List<Slot?> {
+        val slots = arrayOfNulls<Slot>(centers.size)
+        fun last(i: Int) = (total - widths[i]).coerceAtLeast(0f)
+        fun wished(i: Int) = (centers[i] - widths[i] / 2f).coerceIn(0f, last(i))
+        fun row(row: Int) = slots.indices.filter { slots[it]?.row == row }
+        fun clash(i: Int, left: Float, other: Int): Boolean {
+            val taken = slots[other]!!.left
+            return left < taken + widths[other] + gap - 0.01f && taken < left + widths[i] + gap - 0.01f
         }
-        // Names pushed over the right edge move back and push their neighbours to the left
-        lines.forEach { line ->
-            var limit = total
-            line.asReversed().forEach { i ->
-                lefts[i] = minOf(lefts[i], limit - widths[i]).coerceAtLeast(0f)
-                limit = lefts[i] - gap
-            }
+
+        order.forEach { i ->
+            val wish = wished(i)
+            slots[i] = (0 until rows).mapNotNull { r ->
+                val others = row(r)
+                val places = listOf(wish) + others.flatMap {
+                    val taken = slots[it]!!.left
+                    listOf(taken - gap - widths[i], taken + widths[it] + gap)
+                }
+                places.filter { x -> x in 0f..last(i) && abs(x - wish) <= reach && others.none { clash(i, x, it) } }
+                    .minByOrNull { abs(it - wish) }
+                    ?.let { Slot(it, r) to others.size }
+            }.minWithOrNull(compareBy({ abs(it.first.left - wish) }, { it.second }))?.first
         }
-        return centers.indices.map { i -> Slot(lefts[i], lines.indexOfFirst { i in it }) }
+        if (tuned != null && slots[tuned] == null) {
+            val left = wished(tuned)
+            val r = (0 until rows).minBy { r -> row(r).count { clash(tuned, left, it) } }
+            row(r).filter { clash(tuned, left, it) }.forEach { slots[it] = null }
+            slots[tuned] = Slot(left, r)
+        }
+        return slots.toList()
     }
 
     data class Slot(val left: Float, val row: Int)

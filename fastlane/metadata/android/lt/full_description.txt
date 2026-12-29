@@ -1,7 +1,7 @@
 <p>Mėgstamiausios Lietuvos radijo stotys visada su jumis – be nereikalingų dalykų. Su Fogwave lengva įsijungti radiją, klausytis fone ir mėgautis švariu klausymu be reklamų, be paskyros ir be sekimo.</p>
 
 <ul>
-<li>Klausykitės 14 Lietuvos ir Latvijos stočių, tarp jų ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas ir Latvijas Radio.</li>
+<li>Klausykitės 42 Lietuvos ir Latvijos stočių, tarp jų ZIP FM, Power Hit Radio, Rock FM, Radio 3, LRT Radijas, LRT Klasika, Jazz FM, Laluna, Žinių radijas ir Latvijas Radio.</li>
 <li>Sukite tikrą skalę: kiekviena stotis stovi savo dažnyje Vilniuje, Kaune, Klaipėdoje ar Rygoje.</li>
 <li>Užmikite su miego laikmačiu ir pabuskite su savo stotimi.</li>
 <li>Išsaugokite girdėtas dainas ir raskite jas vėliau.</li>

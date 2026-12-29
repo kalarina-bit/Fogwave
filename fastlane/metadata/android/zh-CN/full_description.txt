@@ -1,7 +1,7 @@
 <p>随身携带立陶宛最受欢迎的电台，简洁不杂乱。Fogwave 让你轻松收听、后台播放，享受干净无广告的体验，无需账号，也没有任何跟踪。</p>
 
 <ul>
-<li>收听 14 个立陶宛和拉脱维亚电台，包括 ZIP FM、Power Hit Radio、Rock FM、LRT Radijas、Žinių radijas 和 Latvijas Radio。</li>
+<li>收听 42 个立陶宛和拉脱维亚电台，包括 ZIP FM、Power Hit Radio、Rock FM、Radio 3、LRT Radijas、LRT Klasika、Jazz FM、Laluna、Žinių radijas 和 Latvijas Radio。</li>
 <li>真实的调频刻度盘：每个电台都在维尔纽斯、考纳斯、克莱佩达或里加的实际频率上。</li>
 <li>睡眠定时让声音逐渐变轻，闹钟用你的电台叫醒你。</li>
 <li>保存听过的歌曲，方便以后查找。</li>

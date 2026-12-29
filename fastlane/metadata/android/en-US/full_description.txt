@@ -2,7 +2,8 @@
 
 <p><b>Lithuanian and Latvian radio stations</b></p>
 <ul>
-<li>Lithuania: ZIP FM, M-1, M-1 Plius, Power Hit Radio, Power Hit Radio Gold, Lietus, Rock FM, Relax FM, Gold FM, RC, LRT Radijas and Žinių radijas.</li>
+<li>Lithuania: ZIP FM, M-1, M-1 Plius, M-1 Dance, Power Hit Radio, Radio 3, Lietus, Rock FM, Relax FM, Gold FM, RC, European Hit Radio, Super FM, Radio R, Radio Fiesta, Geras FM, Easy FM, Jazz FM, LRT Radijas, LRT Klasika, LRT Opus, Žinių radijas and Marijos radijas.</li>
+<li>City and local stations: Vilnius FM, Start FM, Znad Wilii, Radio Vilnius, Tau and Kelyje in Kaunas, Laluna in Klaipėda, FM99 in Alytus, Utenos radijas, Neringa FM.</li>
 <li>Latvia: Latvijas Radio 1 and Latvijas Radio 2.</li>
 </ul>
 

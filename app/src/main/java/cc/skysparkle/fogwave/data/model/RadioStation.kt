@@ -41,7 +41,13 @@ enum class Genre(@param:StringRes val labelRes: Int) {
     EASY_LISTENING(R.string.genre_easy_listening),
     LITHUANIAN(R.string.genre_lithuanian),
     NEWS_TALK(R.string.genre_news_talk),
-    LATVIAN(R.string.genre_latvian)
+    LATVIAN(R.string.genre_latvian),
+    CLASSICAL(R.string.genre_classical),
+    JAZZ(R.string.genre_jazz),
+    ALTERNATIVE(R.string.genre_alternative),
+    RELIGIOUS(R.string.genre_religious),
+    RUSSIAN(R.string.genre_russian),
+    POLISH(R.string.genre_polish)
 }
 
 enum class AppTab(@param:StringRes val titleRes: Int) {

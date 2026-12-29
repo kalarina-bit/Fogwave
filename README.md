@@ -32,7 +32,7 @@ Get Fogwave from [Alata](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio)
 
 ## Features
 
-- **14 stations from Lithuania and Latvia** — ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas, Latvijas Radio 1 & 2 and more.
+- **42 stations from Lithuania and Latvia** — ZIP FM, Power Hit Radio, Rock FM, all three LRT stations, Radio 3, Jazz FM, Easy FM, Laluna, Znad Wilii, Latvijas Radio 1 & 2 and more.
 - **Tuning dial** — every station stands at its own FM frequency in Vilnius, Kaunas, Klaipėda or Riga; drag the needle to tune.
 - **Sleep timer** with a fade-out and an **alarm clock** that wakes you with your station.
 - **Songs you heard** — keep the ones you like and find them later.

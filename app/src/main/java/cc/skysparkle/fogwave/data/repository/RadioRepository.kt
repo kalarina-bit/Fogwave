@@ -201,6 +201,353 @@ class RadioRepository(context: Context) {
             website = "https://www.ziniuradijas.lt"
         ),
         RadioStation(
+            id = "lrtklasika",
+            name = "LRT Klasika",
+            descriptionRes = R.string.station_desc_lrtklasika,
+            streamUrl = "https://stream-live.lrt.lt/radio_klasika/lrt_klasika.m3u8",
+            iconResId = R.drawable.ic_station_lrtklasika,
+            genres = listOf(Genre.CLASSICAL, Genre.NEWS_TALK),
+            bitrate = "HLS",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 105.1),
+                FmFrequency(City.KAUNAS, 96.2),
+                FmFrequency(City.KLAIPEDA, 105.3)
+            ),
+            website = "https://www.lrt.lt/mediateka/tiesiogiai/lrt-klasika"
+        ),
+        RadioStation(
+            id = "lrtopus",
+            name = "LRT Opus",
+            descriptionRes = R.string.station_desc_lrtopus,
+            streamUrl = "https://stream-live.lrt.lt/radio_opus/lrt_opus.m3u8",
+            iconResId = R.drawable.ic_station_lrtopus,
+            genres = listOf(Genre.ALTERNATIVE, Genre.LITHUANIAN),
+            bitrate = "HLS",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 98.3),
+                FmFrequency(City.KAUNAS, 98.0),
+                FmFrequency(City.KLAIPEDA, 91.9)
+            ),
+            website = "https://www.lrt.lt/mediateka/tiesiogiai/lrt-opus"
+        ),
+        RadioStation(
+            id = "radio3",
+            name = "Radio 3",
+            descriptionRes = R.string.station_desc_radio3,
+            streamUrl = "https://stream.rcs.revma.com/8cwskd80zxcwv",
+            iconResId = R.drawable.ic_station_radio3,
+            genres = listOf(Genre.HITS, Genre.POP, Genre.LITHUANIAN),
+            bitrate = "MP3",
+            lightBackdrop = true,
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 88.5),
+                FmFrequency(City.KAUNAS, 105.4),
+                FmFrequency(City.KLAIPEDA, 89.1)
+            ),
+            website = "https://radio3.tv3.lt"
+        ),
+        RadioStation(
+            id = "ehr",
+            name = "European Hit Radio",
+            descriptionRes = R.string.station_desc_ehr,
+            streamUrl = "https://stream.ehr.lt:8443/ehr",
+            iconResId = R.drawable.ic_station_ehr,
+            genres = listOf(Genre.HITS, Genre.POP, Genre.DANCE),
+            bitrate = "MP3 192 kbps",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 99.7),
+                FmFrequency(City.KAUNAS, 102.5),
+                FmFrequency(City.KLAIPEDA, 96.2)
+            ),
+            website = "https://europeanhitradio.lt"
+        ),
+        RadioStation(
+            id = "superfm",
+            name = "Super FM",
+            descriptionRes = R.string.station_desc_superfm,
+            streamUrl = "https://stream.ehr.lt:8443/superfm",
+            iconResId = R.drawable.ic_station_superfm,
+            genres = listOf(Genre.HITS, Genre.OLDIES),
+            bitrate = "MP3",
+            frequencies = listOf(FmFrequency(City.VILNIUS, 100.5)),
+            website = "https://europeanhitradio.lt/super-fm"
+        ),
+        RadioStation(
+            id = "radior",
+            name = "Radio R",
+            descriptionRes = R.string.station_desc_radior,
+            streamUrl = "https://stream4.radijas.lt/radior",
+            iconResId = R.drawable.ic_station_radior,
+            genres = listOf(Genre.RUSSIAN, Genre.HITS),
+            bitrate = "MP3 160 kbps",
+            lightBackdrop = true,
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 105.6),
+                FmFrequency(City.KAUNAS, 100.4),
+                FmFrequency(City.KLAIPEDA, 90.6)
+            ),
+            website = "https://radior.lt"
+        ),
+        RadioStation(
+            id = "radiorenergy",
+            name = "Radio R Energy",
+            descriptionRes = R.string.station_desc_radiorenergy,
+            streamUrl = "https://klausyk.radijas.lt/listen/energy/live",
+            iconResId = R.drawable.ic_station_radiorenergy,
+            genres = listOf(Genre.RUSSIAN, Genre.DANCE),
+            bitrate = "MP3 192 kbps",
+            lightBackdrop = true,
+            website = "https://radior.lt"
+        ),
+        RadioStation(
+            id = "fiesta",
+            name = "Radio Fiesta",
+            descriptionRes = R.string.station_desc_fiesta,
+            streamUrl = "https://stream4.radijas.lt/fiesta",
+            iconResId = R.drawable.ic_station_fiesta,
+            genres = listOf(Genre.DANCE, Genre.HITS, Genre.POP),
+            bitrate = "MP3 160 kbps",
+            lightBackdrop = true,
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 90.7),
+                FmFrequency(City.KAUNAS, 93.6)
+            ),
+            website = "https://www.radijas.lt/radiofiesta"
+        ),
+        RadioStation(
+            id = "gerasfm",
+            name = "Geras FM",
+            descriptionRes = R.string.station_desc_gerasfm,
+            streamUrl = "https://stream.goldfm.lt/gerasfm.aac",
+            iconResId = R.drawable.ic_station_gerasfm,
+            genres = listOf(Genre.OLDIES, Genre.DANCE, Genre.HITS),
+            bitrate = "AAC 192 kbps",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 101.9),
+                FmFrequency(City.KAUNAS, 91.9)
+            ),
+            website = "https://www.gerasfm.lt"
+        ),
+        RadioStation(
+            id = "easyfm",
+            name = "Easy FM",
+            descriptionRes = R.string.station_desc_easyfm,
+            streamUrl = "https://netradio.ziniur.lt/easyfm.mp3",
+            iconResId = R.drawable.ic_station_easyfm,
+            genres = listOf(Genre.EASY_LISTENING, Genre.ROCK, Genre.JAZZ),
+            bitrate = "MP3 256 kbps",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 101.5),
+                FmFrequency(City.KAUNAS, 97.1),
+                FmFrequency(City.KLAIPEDA, 93.7)
+            ),
+            website = "https://easyfm.lt"
+        ),
+        RadioStation(
+            id = "jazzfm",
+            name = "Jazz FM",
+            descriptionRes = R.string.station_desc_jazzfm,
+            streamUrl = "https://wowzaott1.penki.lt/jazzfm/jazzfm.stream/playlist.m3u8",
+            iconResId = R.drawable.ic_station_jazzfm,
+            genres = listOf(Genre.JAZZ),
+            bitrate = "HLS",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 99.3),
+                FmFrequency(City.KLAIPEDA, 99.0)
+            ),
+            website = "https://jazzfm.lt"
+        ),
+        RadioStation(
+            id = "m1dance",
+            name = "M-1 Dance",
+            descriptionRes = R.string.station_desc_m1dance,
+            streamUrl = "https://radio.m-1.fm/m-1dance/aacp64",
+            iconResId = R.drawable.ic_station_m1dance,
+            genres = listOf(Genre.DANCE),
+            bitrate = "AAC 64 kbps",
+            frequencies = listOf(FmFrequency(City.KLAIPEDA, 100.8)),
+            website = "https://m1play.15min.lt"
+        ),
+        RadioStation(
+            id = "laluna",
+            name = "Laluna",
+            descriptionRes = R.string.station_desc_laluna,
+            streamUrl = "https://radio.m-1.fm/laluna/mp3",
+            iconResId = R.drawable.ic_station_laluna,
+            genres = listOf(Genre.HITS, Genre.POP, Genre.LITHUANIAN),
+            bitrate = "MP3 160 kbps",
+            frequencies = listOf(FmFrequency(City.KLAIPEDA, 94.9)),
+            website = "https://www.laluna.lt"
+        ),
+        RadioStation(
+            id = "kelyjekaunas",
+            name = "Kelyje Kaunas",
+            descriptionRes = R.string.station_desc_kelyjekaunas,
+            streamUrl = "https://solid55.streamupsolutions.com/proxy/opcubjpd/stream",
+            iconResId = R.drawable.ic_station_kelyje,
+            genres = listOf(Genre.POP, Genre.HITS),
+            bitrate = "MP3 192 kbps",
+            lightBackdrop = true,
+            frequencies = listOf(FmFrequency(City.KAUNAS, 105.9)),
+            website = "https://radijaskelyje.lt"
+        ),
+        RadioStation(
+            id = "kelyjeklaipeda",
+            name = "Kelyje Klaipėda",
+            descriptionRes = R.string.station_desc_kelyjeklaipeda,
+            streamUrl = "https://solid55.streamupsolutions.com/proxy/ugeiluxh/stream",
+            iconResId = R.drawable.ic_station_kelyje,
+            genres = listOf(Genre.POP, Genre.HITS),
+            bitrate = "MP3 192 kbps",
+            lightBackdrop = true,
+            frequencies = listOf(FmFrequency(City.KLAIPEDA, 99.8)),
+            website = "https://radijaskelyje.lt"
+        ),
+        RadioStation(
+            id = "tau",
+            name = "Tau",
+            descriptionRes = R.string.station_desc_tau,
+            streamUrl = "https://www.tau.lt/radijas.mp3",
+            iconResId = R.drawable.ic_station_tau,
+            genres = listOf(Genre.LITHUANIAN, Genre.POP),
+            bitrate = "MP3 256 kbps",
+            frequencies = listOf(FmFrequency(City.KAUNAS, 102.9)),
+            website = "https://www.tau.lt"
+        ),
+        RadioStation(
+            id = "vilniusfm",
+            name = "Vilnius FM",
+            descriptionRes = R.string.station_desc_vilniusfm,
+            streamUrl = "https://stream.vilniusfm.lt/stream",
+            iconResId = R.drawable.ic_station_vilniusfm,
+            genres = listOf(Genre.POP, Genre.NEWS_TALK),
+            bitrate = "AAC 256 kbps",
+            frequencies = listOf(FmFrequency(City.VILNIUS, 104.3)),
+            website = "https://vilniusfm.lt"
+        ),
+        RadioStation(
+            id = "startfm",
+            name = "Start FM",
+            descriptionRes = R.string.station_desc_startfm,
+            streamUrl = "https://eteris.startfm.lt/startfm.mp3",
+            iconResId = R.drawable.ic_station_startfm,
+            genres = listOf(Genre.ALTERNATIVE),
+            bitrate = "MP3 320 kbps",
+            frequencies = listOf(FmFrequency(City.VILNIUS, 94.2)),
+            website = "https://www.startfm.lt"
+        ),
+        RadioStation(
+            id = "znadwilii",
+            name = "Znad Wilii",
+            descriptionRes = R.string.station_desc_znadwilii,
+            streamUrl = "https://plays.zw.lt/zw128",
+            iconResId = R.drawable.ic_station_znadwilii,
+            genres = listOf(Genre.POLISH, Genre.POP),
+            bitrate = "MP3 256 kbps",
+            lightBackdrop = true,
+            frequencies = listOf(FmFrequency(City.VILNIUS, 103.8)),
+            website = "https://zw.lt"
+        ),
+        RadioStation(
+            id = "marijos",
+            name = "Marijos radijas",
+            descriptionRes = R.string.station_desc_marijos,
+            streamUrl = "https://www.marijosradijas.lt/marijosradijas.mp3",
+            iconResId = R.drawable.ic_station_marijos,
+            genres = listOf(Genre.RELIGIOUS),
+            bitrate = "MP3",
+            frequencies = listOf(
+                FmFrequency(City.VILNIUS, 93.1),
+                FmFrequency(City.KAUNAS, 95.7),
+                FmFrequency(City.KLAIPEDA, 106.0)
+            ),
+            website = "https://www.marijosradijas.lt"
+        ),
+        RadioStation(
+            id = "fm99",
+            name = "FM99",
+            descriptionRes = R.string.station_desc_fm99,
+            streamUrl = "https://securestream.casthost.net:8617/fm99",
+            iconResId = R.drawable.ic_station_fm99,
+            genres = listOf(Genre.POP, Genre.LITHUANIAN),
+            bitrate = "MP3",
+            lightBackdrop = true,
+            website = "https://fm99.lt"
+        ),
+        RadioStation(
+            id = "utena",
+            name = "Utenos radijas",
+            descriptionRes = R.string.station_desc_utena,
+            streamUrl = "https://gyvai.ursrv.eu/stream",
+            iconResId = R.drawable.ic_station_utena,
+            genres = listOf(Genre.POP, Genre.LITHUANIAN),
+            bitrate = "MP3 192 kbps",
+            website = "https://utenosradijas.lt"
+        ),
+        RadioStation(
+            id = "neringa",
+            name = "Neringa FM",
+            descriptionRes = R.string.station_desc_neringa,
+            streamUrl = "https://cast5.my-control-panel.com/proxy/mbadvent/neringafmnew_live",
+            iconResId = R.drawable.ic_station_neringa,
+            genres = listOf(Genre.EASY_LISTENING, Genre.ALTERNATIVE),
+            bitrate = "AAC 128 kbps",
+            lightBackdrop = true,
+            website = "https://neringafm.lt"
+        ),
+        RadioStation(
+            id = "kasete",
+            name = "ZIP FM iš kasetės",
+            descriptionRes = R.string.station_desc_kasete,
+            streamUrl = "https://klausyk.radijas.lt/listen/is-kasetes/live",
+            iconResId = R.drawable.ic_station_kasete,
+            genres = listOf(Genre.OLDIES, Genre.HITS),
+            bitrate = "MP3 192 kbps",
+            lightBackdrop = true,
+            website = "https://www.zipfm.lt"
+        ),
+        RadioStation(
+            id = "relax100",
+            name = "Relax FM 100 hitų",
+            descriptionRes = R.string.station_desc_relax100,
+            streamUrl = "https://klausyk.radijas.lt/listen/100hitu/live",
+            iconResId = R.drawable.ic_station_relax100,
+            genres = listOf(Genre.LITHUANIAN, Genre.HITS),
+            bitrate = "MP3 192 kbps",
+            website = "https://relaxfm.lt/100-hitu/"
+        ),
+        RadioStation(
+            id = "relaxsenti",
+            name = "Relax FM Sentimentai",
+            descriptionRes = R.string.station_desc_relaxsenti,
+            streamUrl = "https://klausyk.radijas.lt/listen/sentimentai/live",
+            iconResId = R.drawable.ic_station_relaxsenti,
+            genres = listOf(Genre.LITHUANIAN, Genre.EASY_LISTENING),
+            bitrate = "MP3 192 kbps",
+            website = "https://relaxfm.lt"
+        ),
+        RadioStation(
+            id = "topfm",
+            name = "TOP FM",
+            descriptionRes = R.string.station_desc_topfm,
+            streamUrl = "https://radio.topfm.lt/listen/topfm/topfm-320",
+            iconResId = R.drawable.ic_station_topfm,
+            genres = listOf(Genre.HITS, Genre.DANCE),
+            bitrate = "MP3 320 kbps",
+            website = "https://topfm.lt"
+        ),
+        RadioStation(
+            id = "radiovilnius",
+            name = "Radio Vilnius",
+            descriptionRes = R.string.station_desc_radiovilnius,
+            streamUrl = "https://transliacija.audiomastering.lt/radiovilnius-mp3",
+            iconResId = R.drawable.ic_station_radiovilnius,
+            genres = listOf(Genre.ALTERNATIVE),
+            bitrate = "MP3 192 kbps",
+            lightBackdrop = true,
+            website = "https://radiovilnius.live"
+        ),
+        RadioStation(
             id = "lr1",
             name = "Latvijas Radio 1",
             descriptionRes = R.string.station_desc_lr1,

@@ -1,7 +1,7 @@
 <p>Nimm Litauens beliebteste Radiosender mit – ganz ohne Ballast. Mit Fogwave schaltest du einfach ein, hörst im Hintergrund und genießt ein aufgeräumtes, werbefreies Erlebnis ohne Konto und ohne Tracking.</p>
 
 <ul>
-<li>Höre 14 Sender aus Litauen und Lettland, darunter ZIP FM, Power Hit Radio, Rock FM, LRT Radijas, Žinių radijas und Latvijas Radio.</li>
+<li>Höre 42 Sender aus Litauen und Lettland, darunter ZIP FM, Power Hit Radio, Rock FM, Radio 3, LRT Radijas, LRT Klasika, Jazz FM, Laluna, Žinių radijas und Latvijas Radio.</li>
 <li>Dreh an einer echten Skala: Jeder Sender steht auf seiner Frequenz in Vilnius, Kaunas, Klaipėda oder Riga.</li>
 <li>Schlaf mit dem Einschlaftimer ein und wach mit deinem Sender auf.</li>
 <li>Merke dir gehörte Titel und finde sie später wieder.</li>

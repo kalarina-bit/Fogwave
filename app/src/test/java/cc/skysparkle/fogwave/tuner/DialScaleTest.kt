@@ -56,17 +56,47 @@ class DialScaleTest {
     assertNull(station("lr1").mhzIn(City.VILNIUS))
   }
 
+  /** Every city, with each of its stations tuned in turn: (city, stations, widths, tuned, slots). */
+  private fun prints(check: (String, List<Float>, Int?, List<DialScale.Slot?>) -> Unit) = City.entries.forEach { city ->
+    val onAir = DialScale.order(stations, city).filter { it.mhzIn(city) != null }
+    val widths = onAir.map { it.name.length * 6.2f }
+    val order = onAir.indices.sortedBy { stations.indexOf(onAir[it]) }
+    (listOf(null) + onAir.indices).forEach { tuned ->
+      val centers = onAir.map { DialScale.position(it.mhzIn(city)!!) * 320f }
+      check("$city, tuned to ${tuned?.let { onAir[it].name }}", widths, tuned, DialScale.layout(centers, widths, order, tuned, 320f, 3, 8f, 18f))
+    }
+  }
+
   @Test
-  fun printedNamesDoNotOverlap() {
-    City.entries.forEach { city ->
-      val onAir = DialScale.order(stations, city).filter { it.mhzIn(city) != null }
-      val widths = onAir.map { it.name.length * 7f }
-      val slots = DialScale.layout(onAir.map { DialScale.position(it.mhzIn(city)!!) * 320f }, widths, 320f, 3, 8f)
-      (0 until 3).forEach { row ->
-        val line = slots.indices.filter { slots[it].row == row }.sortedBy { slots[it].left }
-        line.zipWithNext { a, b -> assertTrue("$city", slots[a].left + widths[a] <= slots[b].left + 0.01f) }
-        line.forEach { assertTrue(slots[it].left >= 0f && slots[it].left + widths[it] <= 320.01f) }
+  fun printedNamesDoNotOverlap() = prints { case, widths, _, slots ->
+    (0 until 3).forEach { row ->
+      val line = slots.indices.filter { slots[it]?.row == row }.sortedBy { slots[it]!!.left }
+      line.zipWithNext { a, b -> assertTrue(case, slots[a]!!.left + widths[a] <= slots[b]!!.left + 0.01f) }
+      line.forEach { assertTrue(case, slots[it]!!.left >= 0f && slots[it]!!.left + widths[it] <= 320.01f) }
+    }
+  }
+
+  @Test
+  fun theTunedStationIsAlwaysPrintedAndMovesNobody() {
+    var quiet = emptyList<DialScale.Slot?>()
+    prints { case, _, tuned, slots ->
+      if (tuned == null) quiet = slots else {
+        assertTrue(case, slots[tuned] != null)
+        slots.indices.filter { it != tuned && slots[it] != null }.forEach { assertEquals(case, quiet[it], slots[it]) }
+        assertTrue(case, slots.count { it != null } >= quiet.count { it != null } - 2)
       }
+    }
+  }
+
+  @Test
+  fun bigStationsKeepTheirNamesOnACrowdedDial() {
+    val onAir = DialScale.order(stations, City.VILNIUS).filter { it.mhzIn(City.VILNIUS) != null }
+    val order = onAir.indices.sortedBy { stations.indexOf(onAir[it]) }
+    val slots = DialScale.layout(
+      onAir.map { DialScale.position(it.mhzIn(City.VILNIUS)!!) * 320f }, onAir.map { it.name.length * 6.2f }, order, null, 320f, 3, 8f, 18f
+    )
+    listOf("zip", "powerhit", "rock", "relax", "lietus", "m1").forEach { id ->
+      assertTrue(id, slots[onAir.indexOfFirst { it.id == id }] != null)
     }
   }
 }

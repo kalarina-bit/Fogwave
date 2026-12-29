@@ -44,6 +44,9 @@ data class RadioUiState(
     val nowPlayingTitle: String? = null
 )
 
+/** How many stations the Similar tab of the player shows. */
+private const val MAX_SIMILAR = 12
+
 class RadioViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = RadioRepository(application.applicationContext)
     private val playerManager = RadioPlayerManager(application.applicationContext)
@@ -244,7 +247,7 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
             .filter { it.second > 0 }
             .sortedByDescending { it.second }
             .map { it.first }
-        return similar.ifEmpty { others }
+        return similar.ifEmpty { others }.take(MAX_SIMILAR)
     }
 
     fun setEqualizerEnabled(enabled: Boolean) {

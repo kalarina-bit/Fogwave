@@ -221,7 +221,10 @@ fun TuningDial(
             val slots = DialScale.layout(
                 centers = onAir.map { x(it.mhzIn(city)!!) - left * 0.75f },
                 widths = names.map { it.second.size.width.toFloat() },
-                total = size.width - left * 1.5f, rows = NAME_ROWS, gap = 8.u()
+                // The big stations stand first in the list and get their places first
+                order = onAir.indices.sortedBy { i -> stations.indexOf(onAir[i]) },
+                tuned = onAir.indexOfFirst { it.id == current?.id }.takeIf { it >= 0 },
+                total = size.width - left * 1.5f, rows = NAME_ROWS, gap = 8.u(), reach = 18.u()
             )
             val step = ((size.height * 0.90f - base - 5.u()) / NAME_ROWS).coerceAtMost(line * 1.12f)
             onAir.forEachIndexed { i, station ->
@@ -229,12 +232,13 @@ fun TuningDial(
                 val at = x(station.mhzIn(city)!!)
                 // A dot on the scale shows where the station really is
                 drawCircle(if (isCurrent) colors.needle else Ink, 1.7.u(), Offset(at, base + 0.5.u()))
+                val slot = slots[i] ?: return@forEachIndexed
                 val text = if (isCurrent) names[i].second else names[i].first
                 drawText(
                     text,
                     topLeft = Offset(
-                        left * 0.75f + slots[i].left + (names[i].second.size.width - text.size.width) / 2f,
-                        base + 5.u() + slots[i].row * step
+                        left * 0.75f + slot.left + (names[i].second.size.width - text.size.width) / 2f,
+                        base + 5.u() + slot.row * step
                     ),
                     alpha = if (isCurrent) 1f else 0.74f
                 )

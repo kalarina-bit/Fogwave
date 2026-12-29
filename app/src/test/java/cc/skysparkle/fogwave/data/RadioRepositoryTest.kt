@@ -80,6 +80,26 @@ class RadioRepositoryTest {
   }
 
   @Test
+  fun everyStationIsListedOnceAndStreamsOverHttps() {
+    val stations = RadioRepository(context).stations
+    assertEquals(stations.size, stations.map { it.id }.toSet().size)
+    assertEquals(stations.size, stations.map { it.name }.toSet().size)
+    assertEquals(stations.size, stations.map { it.streamUrl }.toSet().size)
+    stations.forEach { station ->
+      // The network security config refuses plain HTTP
+      assertTrue("${station.id} stream", station.streamUrl.startsWith("https://"))
+      assertTrue("${station.id} logo", context.resources.openRawResource(station.iconResId).use { it.available() > 0 })
+      assertTrue("${station.id} genres", station.genres.isNotEmpty())
+    }
+  }
+
+  @Test
+  fun noTwoStationsShareAFrequencyInOneCity() {
+    val all = RadioRepository(context).stations.flatMap { it.frequencies }
+    assertEquals(all.size, all.toSet().size)
+  }
+
+  @Test
   fun cityIsRememberedAndOrdersTheStations() {
     assertEquals(City.VILNIUS, RadioRepository(context).cityFlow.value)
     RadioRepository(context).setCity(City.KAUNAS)
