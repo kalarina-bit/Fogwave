@@ -11,6 +11,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -43,6 +44,7 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -60,9 +62,11 @@ import cc.skysparkle.fogwave.player.PlayerState
 import cc.skysparkle.fogwave.player.formatLeft
 import cc.skysparkle.fogwave.ui.components.HomeBackdrop
 import cc.skysparkle.fogwave.ui.components.MagicEye
+import cc.skysparkle.fogwave.ui.components.isLandscape
 import cc.skysparkle.fogwave.ui.components.RadioKey
 import cc.skysparkle.fogwave.ui.components.TuningDial
 import cc.skysparkle.fogwave.ui.components.fadeOutBottom
+import cc.skysparkle.fogwave.ui.components.fadeOutEnd
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 import kotlinx.coroutines.launch
 
@@ -123,6 +127,9 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val scope = rememberCoroutineScope()
     val pager = rememberPagerState(pageCount = { PAGES.size })
     val last = pager.currentPage == PAGES.lastIndex
+    val wide = isLandscape()
+    // Little height on a phone turned on its side: everything around the text gets smaller
+    val flat = wide && LocalConfiguration.current.screenHeightDp < 480
 
     // Back goes to the previous page; on the first page it closes a guide opened from About.
     BackHandler(enabled = pager.currentPage > 0 || Onboarding.replay) {
@@ -137,7 +144,20 @@ fun OnboardingScreen(onDone: () -> Unit) {
     ) {
         // The receiver stands on the first page, the mast in the fog behind the others
         Crossfade(targetState = pager.currentPage == 0, animationSpec = tween(500), label = "guide_picture") { first ->
-            if (first) {
+            if (first && wide) {
+                // Beside the text the whole receiver fits
+                Image(
+                    painterResource(R.drawable.radio_tall),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = BiasAlignment(0f, 0.3f),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .wrapContentWidth(Alignment.Start)
+                        .fillMaxWidth(0.54f)
+                        .fadeOutEnd(from = 0.8f)
+                )
+            } else if (first) {
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     Image(
                         painterResource(R.drawable.radio_tall),
@@ -166,7 +186,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp)
+                    .height(if (flat) 40.dp else 56.dp)
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.CenterEnd
             ) {
@@ -177,7 +197,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                         modifier = Modifier
                             .clip(CircleShape)
                             .clickable(role = Role.Button, onClick = onDone)
-                            .padding(horizontal = 14.dp, vertical = 10.dp)
+                            .padding(horizontal = 14.dp, vertical = if (flat) 6.dp else 10.dp)
                             .testTag("onboarding_skip")
                     )
                 }
@@ -189,45 +209,44 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     .weight(1f)
                     .fillMaxWidth()
             ) { index ->
-                GuidePageContent(page = PAGES[index], showBattery = index == PAGES.lastIndex)
+                GuidePageContent(page = PAGES[index], showBattery = index == PAGES.lastIndex, wide = wide)
             }
 
-            Dots(count = PAGES.size, current = pager.currentPage)
-
-            RadioKey(
-                onClick = {
-                    if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
-                },
-                lit = true,
-                minHeight = 60.dp,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 16.dp)
-                    .widthIn(max = 420.dp)
-                    .fillMaxWidth()
-                    .testTag("onboarding_next")
+            // On a wide screen under the text, in the right half
+            Column(
+                modifier = Modifier.align(Alignment.End).fillMaxWidth(if (wide) 0.5f else 1f),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = stringResource(if (last) R.string.guide_start else R.string.guide_next),
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp, color = colors.onAccentLavender)
-                )
+                Dots(count = PAGES.size, current = pager.currentPage)
+
+                RadioKey(
+                    onClick = {
+                        if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                    },
+                    lit = true,
+                    minHeight = if (flat) 50.dp else 60.dp,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(start = 20.dp, end = 20.dp, top = if (flat) 12.dp else 20.dp, bottom = if (flat) 12.dp else 16.dp)
+                        .widthIn(max = 420.dp)
+                        .fillMaxWidth()
+                        .testTag("onboarding_next")
+                ) {
+                    Text(
+                        text = stringResource(if (last) R.string.guide_start else R.string.guide_next),
+                        style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp, color = colors.onAccentLavender)
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun GuidePageContent(page: GuidePage, showBattery: Boolean) {
+private fun GuidePageContent(page: GuidePage, showBattery: Boolean, wide: Boolean) {
     val colors = LocalGeoColors.current
     val context = LocalContext.current
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Bottom
-    ) {
+    val picture: @Composable () -> Unit = {
         when (page) {
             GuidePage.WELCOME -> Unit
             GuidePage.DIAL -> SampleDial()
@@ -237,7 +256,8 @@ private fun GuidePageContent(page: GuidePage, showBattery: Boolean) {
             )
             GuidePage.BACKGROUND -> MagicEye(state = PlayerState.Playing, size = 148.dp)
         }
-        Spacer(Modifier.height(36.dp))
+    }
+    val text: @Composable () -> Unit = {
         Text(
             text = stringResource(page.titleRes),
             style = MaterialTheme.typography.headlineMedium.copy(color = colors.onBackground, textAlign = TextAlign.Center),
@@ -250,10 +270,32 @@ private fun GuidePageContent(page: GuidePage, showBattery: Boolean) {
             modifier = Modifier.widthIn(max = 420.dp)
         )
         if (showBattery) {
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(16.dp))
             BatteryButton(context)
         }
-        Spacer(Modifier.height(28.dp))
+        if (!wide) Spacer(Modifier.height(28.dp))
+    }
+    if (wide) {
+        Row(modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.weight(1f).padding(horizontal = 32.dp), contentAlignment = Alignment.Center) { picture() }
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) { text() }
+        }
+        return
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Bottom
+    ) {
+        picture()
+        Spacer(Modifier.height(36.dp))
+        text()
     }
 }
 

@@ -73,6 +73,7 @@ import cc.skysparkle.fogwave.ui.components.AppIcon
 import cc.skysparkle.fogwave.ui.components.PanelShape
 import cc.skysparkle.fogwave.ui.components.RadioKey
 import cc.skysparkle.fogwave.ui.components.StationThumb
+import cc.skysparkle.fogwave.ui.components.isWideScreen
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 import java.text.DateFormatSymbols
 import java.util.Calendar
@@ -118,16 +119,22 @@ fun TimerScreen(stations: List<RadioStation>, currentStation: RadioStation?, onC
                     modifier = Modifier.semantics { heading() }
                 )
             }
-            Column(
-                modifier = Modifier
-                    .widthIn(max = 560.dp)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                SleepCard()
-                AlarmCard(stations, currentStation)
+            val wide = isWideScreen()
+            val page = Modifier
+                .widthIn(max = if (wide) 1100.dp else 560.dp)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)
+            if (wide) {
+                Row(modifier = page, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Box(Modifier.weight(1f)) { SleepCard() }
+                    Box(Modifier.weight(1f)) { AlarmCard(stations, currentStation) }
+                }
+            } else {
+                Column(modifier = page, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    SleepCard()
+                    AlarmCard(stations, currentStation)
+                }
             }
         }
     }

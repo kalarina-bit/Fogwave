@@ -150,7 +150,8 @@ fun NowPlayingSheet(
             val isTablet = maxWidth > 600.dp
             val isFlat = maxHeight < 480.dp && maxWidth > maxHeight
             val knobSide = maxHeight * 0.7f
-            val pageWidth = if (isFlat) Modifier.widthIn(max = 860.dp) else if (isTablet) Modifier.widthIn(max = 560.dp) else Modifier.fillMaxWidth()
+            val isWide = isWideScreen() && isLandscape()
+            val pageWidth = if (isWide) Modifier.widthIn(max = 1160.dp) else if (isFlat) Modifier.widthIn(max = 860.dp) else if (isTablet) Modifier.widthIn(max = 560.dp) else Modifier.fillMaxWidth()
 
             // Name, status and keys: under the knob, or beside it on a phone turned on its side
             val controls: @Composable () -> Unit = {
@@ -342,19 +343,7 @@ fun NowPlayingSheet(
             ) {
                 HomeBackdrop(tint = accent, onAir = isPlaying, height = 440.dp)
 
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .then(pageWidth)
-                        .fillMaxHeight()
-                        // The page scrolls; drags the content cannot use pull it down to close.
-                        .nestedScroll(drag.nestedScrollConnection)
-                        .verticalScroll(rememberScrollState())
-                        .statusBarsPadding()
-                        .navigationBarsPadding()
-                        .padding(bottom = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+                val header: @Composable () -> Unit = {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -389,6 +378,65 @@ fun NowPlayingSheet(
                             )
                         }
                     }
+                }
+                val extras: @Composable () -> Unit = {
+                    ExtraPanel(
+                        station = station,
+                        playerState = playerState,
+                        city = city,
+                        songs = songs,
+                        onToggleSong = onToggleSong,
+                        activeExtraTab = activeExtraTab,
+                        onSelectExtraTab = onSelectExtraTab,
+                        recents = recents,
+                        similarStations = similarStations,
+                        onSelectStation = onSelectStation
+                    )
+                }
+                if (isWide) {
+                    // The knob on the left, everything about the station on the right
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .then(pageWidth)
+                            .fillMaxHeight()
+                            .nestedScroll(drag.nestedScrollConnection)
+                            .statusBarsPadding()
+                    ) {
+                        header()
+                        Row(modifier = Modifier.weight(1f)) {
+                            Box(
+                                modifier = Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
+                                    .navigationBarsPadding().padding(horizontal = 24.dp),
+                                contentAlignment = Alignment.TopCenter
+                            ) {
+                                TunerKnob(station, onNext, onPrevious, Modifier.padding(top = 8.dp, bottom = 16.dp).widthIn(max = minOf(this@BoxWithConstraints.maxHeight * 0.76f, 560.dp)).fillMaxWidth())
+                            }
+                            Column(
+                                modifier = Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
+                                    .navigationBarsPadding().padding(top = 8.dp, bottom = 24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                controls()
+                                Spacer(modifier = Modifier.height(24.dp))
+                                extras()
+                            }
+                        }
+                    }
+                } else Column(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .then(pageWidth)
+                        .fillMaxHeight()
+                        // The page scrolls; drags the content cannot use pull it down to close.
+                        .nestedScroll(drag.nestedScrollConnection)
+                        .verticalScroll(rememberScrollState())
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
+                        .padding(bottom = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    header()
 
                     if (isFlat) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -409,18 +457,7 @@ fun NowPlayingSheet(
 
                     Spacer(modifier = Modifier.height(28.dp))
 
-                    ExtraPanel(
-                        station = station,
-                        playerState = playerState,
-                        city = city,
-                        songs = songs,
-                        onToggleSong = onToggleSong,
-                        activeExtraTab = activeExtraTab,
-                        onSelectExtraTab = onSelectExtraTab,
-                        recents = recents,
-                        similarStations = similarStations,
-                        onSelectStation = onSelectStation
-                    )
+                    extras()
                 }
             }
         }

@@ -1,5 +1,11 @@
 package cc.skysparkle.fogwave.ui.components
 
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -56,11 +62,8 @@ fun FavoritesPanel(
         return
     }
 
-    LazyColumn(
-        contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = bottomContentPadding),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = modifier
-    ) {
+    val wide = isWideScreen()
+    val stationItems: LazyListScope.() -> Unit = {
         if (favorites.isNotEmpty()) item(key = "header") {
             SectionHeader(
                 title = stringResource(R.string.tab_favorites),
@@ -79,11 +82,13 @@ fun FavoritesPanel(
                 modifier = Modifier.animateItem()
             )
         }
+    }
+    val songItems: LazyListScope.() -> Unit = {
         if (savedSongs.isNotEmpty()) {
             item(key = "songs") {
                 SectionHeader(
                     title = stringResource(R.string.songs_saved_title),
-                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = if (favorites.isEmpty()) 0.dp else 22.dp, bottom = 8.dp)
+                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = if (wide || favorites.isEmpty()) 0.dp else 22.dp, bottom = 8.dp)
                 )
             }
             items(savedSongs, key = { "song:" + it.title }) { song ->
@@ -97,7 +102,28 @@ fun FavoritesPanel(
             }
         }
     }
+
+    if (wide && favorites.isNotEmpty() && savedSongs.isNotEmpty()) {
+        // The player stands under the first column only
+        Row(modifier = modifier) {
+            PanelList(bottomContentPadding, Modifier.weight(1f).fillMaxHeight(), stationItems)
+            PanelList(24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(), Modifier.weight(1f).fillMaxHeight(), songItems)
+        }
+    } else {
+        PanelList(bottomContentPadding, modifier) {
+            stationItems()
+            songItems()
+        }
+    }
 }
+
+@Composable
+private fun PanelList(bottomPadding: Dp, modifier: Modifier, content: LazyListScope.() -> Unit) = LazyColumn(
+    contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = bottomPadding),
+    verticalArrangement = Arrangement.spacedBy(2.dp),
+    modifier = modifier,
+    content = content
+)
 
 @Composable
 private fun EmptyFavorites(

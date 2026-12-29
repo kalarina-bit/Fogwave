@@ -38,6 +38,7 @@ Get Fogwave from [Alata](https://alata.skysparkle.cc/g/fogwave-lithuanian-radio)
 - **Songs you heard** — keep the ones you like and find them later.
 - **Background playback** — lock screen, notification, headphone and Bluetooth controls, plus Android Auto.
 - **Auto-reconnect** when the stream drops or the network comes back.
+- **Tablet layout** — the dial and the station list side by side, the player in two halves.
 - **Equalizer** — presets, loudness boost and dynamics processing.
 - **Favorites, recently played and similar stations**, matched by genre.
 - **Search, dark colour styles and six languages** (EN, RU, DE, JA, LT, ZH).

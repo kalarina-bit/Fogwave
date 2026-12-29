@@ -19,6 +19,11 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -80,11 +85,15 @@ import cc.skysparkle.fogwave.ui.components.StationRow
 import cc.skysparkle.fogwave.ui.components.TopBrandBar
 import cc.skysparkle.fogwave.ui.components.TunerPanel
 import cc.skysparkle.fogwave.ui.components.accentOr
+import cc.skysparkle.fogwave.ui.components.isWideScreen
 import cc.skysparkle.fogwave.ui.components.rememberStationArt
 import cc.skysparkle.fogwave.ui.components.stationDescription
 import cc.skysparkle.fogwave.ui.theme.AppThemeState
 import cc.skysparkle.fogwave.ui.theme.LocalGeoColors
 import cc.skysparkle.fogwave.ui.viewmodel.RadioViewModel
+
+/** Left edge of a wide screen, where the tabs stand one above another. */
+private val RAIL_WIDTH = 120.dp
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -133,6 +142,7 @@ fun HomeScreen(
         BatteryOptimizationDialog(onDismiss = { viewModel.dismissBatteryOptimizationPrompt() })
     }
 
+    val wide = isWideScreen()
     val radioListState = rememberLazyListState()
     val accent by animateColorAsState(
         // The style's colour unless the user asked for each station's own
@@ -161,6 +171,9 @@ fun HomeScreen(
             visibility = {
                 if (uiState.selectedTab != AppTab.RADIO) {
                     0.45f
+                } else if (wide) {
+                    // The list beside the dial scrolls on its own
+                    1f
                 } else if (radioListState.firstVisibleItemIndex > 0) {
                     0.25f
                 } else {
@@ -181,7 +194,7 @@ fun HomeScreen(
                 onCloseSearch = closeSearch
             )
 
-            Box(modifier = Modifier.weight(1f)) {
+            Box(modifier = Modifier.weight(1f).padding(start = if (wide) RAIL_WIDTH else 0.dp)) {
                 AnimatedContent(
                     targetState = uiState.selectedTab,
                     transitionSpec = {
@@ -208,7 +221,8 @@ fun HomeScreen(
                             onTune = { viewModel.selectStation(it) },
                             onCity = { viewModel.setCity(it) },
                             onSelectStation = { viewModel.onStationClick(it) },
-                            bottomContentPadding = scrollBottomPadding
+                            bottomContentPadding = scrollBottomPadding,
+                            wide = wide
                         )
 
                         AppTab.FAVORITES -> FavoritesPanel(
@@ -225,14 +239,7 @@ fun HomeScreen(
                             modifier = Modifier.fillMaxSize()
                         )
 
-                        AppTab.ABOUT -> Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
-                                .padding(bottom = scrollBottomPadding)
-                        ) {
-                            AboutPanel()
-                        }
+                        AppTab.ABOUT -> AboutPanel(bottomContentPadding = scrollBottomPadding)
                     }
                 }
             }
@@ -257,6 +264,9 @@ fun HomeScreen(
                 )
             }
         }
+        val bottomTabs = Modifier
+            .widthIn(max = 560.dp)
+            .padding(horizontal = 14.dp, vertical = 6.dp)
         val tabs: @Composable (Modifier) -> Unit = { modifier ->
             NavigationTabs(
                 selectedTab = uiState.selectedTab,
@@ -265,15 +275,24 @@ fun HomeScreen(
                     closeSearch()
                     viewModel.setSelectedTab(it)
                 },
-                modifier = modifier
-                    .widthIn(max = 560.dp)
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
+                modifier = modifier,
+                vertical = wide
+            )
+        }
+        if (wide) {
+            tabs(
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .navigationBarsPadding()
+                    .padding(start = 12.dp)
             )
         }
         Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
+                // On a wide screen the dock keeps to the first column, under the dial
+                .align(if (wide) Alignment.BottomStart else Alignment.BottomCenter)
+                .padding(start = if (wide) RAIL_WIDTH else 0.dp)
+                .fillMaxWidth(if (wide) 0.5f else 1f)
                 // Measured before the inset padding so list content clears the system bar too.
                 .onGloballyPositioned { coordinates ->
                     val measured = with(density) { coordinates.size.height.toDp() }
@@ -294,14 +313,16 @@ fun HomeScreen(
                 // even when the mini player is swiped away.
                 .navigationBarsPadding()
         ) {
-            if (isFlat) {
+            if (wide) {
+                mini(Modifier.padding(bottom = 8.dp))
+            } else if (isFlat) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     mini(Modifier.weight(1f))
-                    tabs(Modifier.weight(1f))
+                    tabs(Modifier.weight(1f).then(bottomTabs))
                 }
             } else {
                 mini(Modifier)
-                tabs(Modifier.align(Alignment.CenterHorizontally))
+                tabs(Modifier.align(Alignment.CenterHorizontally).then(bottomTabs))
             }
         }
 
@@ -408,7 +429,8 @@ private fun RadioTab(
     onTune: (RadioStation) -> Unit,
     onCity: (City) -> Unit,
     onSelectStation: (RadioStation) -> Unit,
-    bottomContentPadding: Dp
+    bottomContentPadding: Dp,
+    wide: Boolean
 ) {
     val descriptions = stations.associate { it.id to stationDescription(it) }
     val visible = remember(stations, query, descriptions) {
@@ -419,25 +441,18 @@ private fun RadioTab(
         }
     }
 
-    LazyColumn(
-        state = listState,
-        contentPadding = PaddingValues(top = 4.dp, bottom = bottomContentPadding),
-        modifier = Modifier.fillMaxSize()
-    ) {
-        if (!isSearching) {
-            item(key = "tuner") {
-                TunerPanel(
-                    stations = stations,
-                    current = currentStation,
-                    playerState = playerState,
-                    city = city,
-                    onTune = onTune,
-                    onCity = onCity,
-                    modifier = Modifier.padding(bottom = 22.dp)
-                )
-            }
-        }
-
+    val tuner: @Composable (Modifier) -> Unit = { modifier ->
+        TunerPanel(
+            stations = stations,
+            current = currentStation,
+            playerState = playerState,
+            city = city,
+            onTune = onTune,
+            onCity = onCity,
+            modifier = modifier
+        )
+    }
+    val stationItems: LazyListScope.() -> Unit = {
         item(key = "header") {
             SectionHeader(
                 title = stringResource(
@@ -478,5 +493,38 @@ private fun RadioTab(
         }
 
         item(key = "spacer") { Spacer(modifier = Modifier.height(8.dp)) }
+    }
+
+    if (wide) {
+        // The dial and the stations are both in view; only the list scrolls
+        Row(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = bottomContentPadding)
+            ) { tuner(Modifier) }
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(
+                    top = 4.dp,
+                    bottom = 16.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                content = stationItems
+            )
+        }
+    } else {
+        LazyColumn(
+            state = listState,
+            contentPadding = PaddingValues(top = 4.dp, bottom = bottomContentPadding),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            if (!isSearching) item(key = "tuner") { tuner(Modifier.padding(bottom = 22.dp)) }
+            stationItems()
+        }
     }
 }

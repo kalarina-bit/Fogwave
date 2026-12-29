@@ -135,13 +135,20 @@ private fun DrawScope.drawWisp(wisp: Wisp, brush: Brush, unit: Float, time: Floa
 }
 
 /** Fades the content to transparent towards the bottom, starting at [from] of its height. */
-fun Modifier.fadeOutBottom(from: Float = 0.55f): Modifier = this
+fun Modifier.fadeOutBottom(from: Float = 0.55f): Modifier =
+    fadeOut(Brush.verticalGradient(from to Color.Black, 1f to Color.Transparent))
+
+/** The same towards the right edge. */
+fun Modifier.fadeOutEnd(from: Float): Modifier =
+    fadeOut(Brush.horizontalGradient(from to Color.Black, 1f to Color.Transparent))
+
+private fun Modifier.fadeOut(mask: Brush): Modifier = this
     .clipToBounds()
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
         drawRect(
-            brush = Brush.verticalGradient(from to Color.Black, 1f to Color.Transparent),
+            brush = mask,
             blendMode = BlendMode.DstIn
         )
     }

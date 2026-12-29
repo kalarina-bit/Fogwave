@@ -7,6 +7,13 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,19 +69,15 @@ private const val DONATE_URL = "https://buy.stripe.com/00wcN48ak8ZHgdIghof7i00"
 private const val PRIVACY_POLICY_URL = "https://skysparkle.cc/privacy?lang=en"
 
 @Composable
-fun AboutPanel(modifier: Modifier = Modifier) {
+fun AboutPanel(modifier: Modifier = Modifier, bottomContentPadding: Dp = 0.dp) {
     val context = LocalContext.current
     var showLicenses by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
+    val first: @Composable ColumnScope.() -> Unit = {
         AppHeader()
         SupportCard(onDonate = { context.openUrl(DONATE_URL) })
-
+    }
+    val second: @Composable ColumnScope.() -> Unit = {
         SectionLabel(stringResource(R.string.about_appearance))
         GroupCard {
             StylePicker()
@@ -122,10 +125,36 @@ fun AboutPanel(modifier: Modifier = Modifier) {
         }
     }
 
+    if (isWideScreen()) {
+        // The player stands under the first column only
+        Row(modifier = modifier.fillMaxSize()) {
+            PanelColumn(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), bottomContentPadding, first)
+            PanelColumn(
+                Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                16.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+                second
+            )
+        }
+    } else {
+        PanelColumn(modifier.fillMaxSize().verticalScroll(rememberScrollState()), bottomContentPadding) {
+            first()
+            second()
+        }
+    }
+
     if (showLicenses) {
         LicensesDialog(onDismiss = { showLicenses = false })
     }
 }
+
+@Composable
+private fun PanelColumn(modifier: Modifier, bottomPadding: Dp, content: @Composable ColumnScope.() -> Unit) = Column(
+    modifier = modifier
+        .padding(bottom = bottomPadding)
+        .padding(horizontal = 16.dp, vertical = 8.dp),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+    content = content
+)
 
 /** The receiver itself with the version, and a line about the app. */
 @Composable
